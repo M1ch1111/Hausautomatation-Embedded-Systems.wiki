@@ -1,1 +1,21 @@
-Welcome to the Hausautomatation-Embedded-Systems wiki!
+# Projektbericht
+
+## Problemstellung
+
+## Zielsetzung
+
+## Lösungsansatz
+
+## Architektur / Designentscheidungen
+
+## Umsetzung
+
+## Verifikation (Tests/Checks)
+
+## KI-Einsatz
+
+- Tool:
+- Unterstützte Aufgaben:
+- Wie wurde verifiziert?
+
+## Lessons Learned
