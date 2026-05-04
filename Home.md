@@ -7,13 +7,15 @@ Im modernen Alltag mangelt es herkömmlichen Smart-Home-Systemen oft an einer zu
 
 - Michael Wiebe
 
-## Aktueller Stand
+## Meilensteine
 
-- Stand:
-Aktuell versuche ich alle nötigen Komponenten für das Projekt zusammenzusuchen.
-
-- Nächster Meilenstein:
-Ein Design für die Schlüsselbox entwerfen.
+| Meilenstein | Status | Beschreibung |
+|---|---|---|
+| Konzept & Planung | ⏳ In Bearbeitung | Anforderungen, Systemdesign und Architektur |
+| Prototyp | ⏸️ Geplant | Erste funktionsfähige Version |
+| Integration | ⏸️ Geplant | Integration mit Smart-Home-System |
+| Tests & Validierung | ⏸️ Geplant | Umfangreiche Tests und Nutzer-Feedback |
+| Fertigstellung | ⏸️ Geplant | Final Release |
 
 ## Links
 
