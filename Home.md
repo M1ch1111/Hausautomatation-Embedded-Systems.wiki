@@ -7,6 +7,10 @@ Im modernen Alltag mangelt es herkömmlichen Smart-Home-Systemen oft an einer zu
 
 - Michael Wiebe
 
+## Aktueller Stand
+
+Aktuell werden alle nötigen Komponenten für das Projekt zusammengesucht und das Konzept verfeinert. Der nächste Schritt ist die Erstellung eines Designs für die Schlüsselbox.
+
 ## Meilensteine
 
 | Meilenstein | Status | Beschreibung |
