@@ -1,5 +1,3 @@
-# Stakeholderanalyse
-
 ## Überblick
 
 Diese Analyse identifiziert und bewertet alle Stakeholder des Semesterprojekts "Smarte Schlüsselbox" (1 Student, 1 Semester). Sie dient als Grundlage für Kommunikationsplanung und Priorisierung von Aktivitäten im begrenzten Zeitrahmen.
@@ -9,7 +7,7 @@ Diese Analyse identifiziert und bewertet alle Stakeholder des Semesterprojekts "
 | Stakeholder | Interesse | Einfluss | Priorität | Strategie |
 |---|---|---|---|---|
 | Student / Entwickler | Hoch | Hoch | [KRITISCH] | Selbstmanagement, Lernziele, Zeitmanagement |
-| Betreuer/Dozenten | Hoch | Hoch | [KRITISCH] | Regelmäßige Updates, Feedback einholen, Anforderungen klar halten |
+| Betreuer/Dozenten | Hoch | Hoch | [KRITISCH] | Regelmäßige Updates, Anforderungen klar halten |
 | Endnutzer (Familie/Tests) | Mittel | Mittel | [WICHTIG] | Gelegentliche Tests, pragmatisches Feedback |
 | Smart-Home-Community | Niedrig | Niedrig | [OPTIONAL] | Optional: Lessons Learned teilen nach Abschluss |
 
@@ -44,9 +42,6 @@ Diese Analyse identifiziert und bewertet alle Stakeholder des Semesterprojekts "
 | Stakeholder | Häufigkeit | Kanäle | Inhalt |
 |---|---|---|---|
 | Student (Self) | Täglich | Projekt-Tracking, Wiki | Status, Blockaden, Priorisierung |
-| Betreuer | 1-2x/Woche | Meetings oder Email | Fortschritt-Updates, Fragen, Feedback |
-| Endnutzer | Ad-hoc | Interne Tests | Pragmatisches Feedback |
-| Community | Nach Abschluss | GitHub Release | Lessons Learned, ggf. Code freigeben |
 
 ## Risiken & Mitigation
 
