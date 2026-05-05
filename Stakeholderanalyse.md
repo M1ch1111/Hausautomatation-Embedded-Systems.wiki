@@ -52,8 +52,3 @@ Diese Analyse identifiziert und bewertet alle Stakeholder des Semesterprojekts "
 | Technische Blockaden | Mittel | Mittel | Alternatives Design/Tech Stack überlegen, Betreuer zu Hilfe ziehen |
 | Mangelnde Test-Nutzer | Niedrig | Niedrig | Interne Tests ausreichen oft, Familie um Feedback bitten |
 | Dokumentation zu kurz | Mittel | Mittel | Während Entwicklung dokumentieren (nicht am Ende!) |
-
----
-
-**Letzte Aktualisierung**: 05.05.2026  
-**Autor**: Projektteam
