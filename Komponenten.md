@@ -44,13 +44,6 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Preis (ca.)**: 13,90 €
 - **Status**: Ausgewählt
 
-### [Weitere Ausgabe-Komponente]
-- **Funktion**: 
-- **Spezifikation**: 
-- **Begründung**: 
-- **Preis (ca.)**: 
-- **Status**: ⏳ Offen
-
 ---
 
 ## Konnektivität
@@ -61,13 +54,6 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Begründung**: Ergänzung zum Raspberry Pi für dezentrale Verarbeitung oder als Redundanz, WiFi/Bluetooth für Konnektivität
 - **Preis (ca.)**: 6,00 €
 - **Status**: Ausgewählt
-
-### [Weitere Kommunikation]
-- **Funktion**: 
-- **Spezifikation**: 
-- **Begründung**: 
-- **Preis (ca.)**: 
-- **Status**: ⏳ Offen
 
 ---
 
@@ -80,13 +66,6 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Preis (ca.)**: TBD
 - **Status**: Zu kaufen
 
-### [Zusätzliche Stromkomponenten]
-- **Funktion**: 
-- **Spezifikation**: 
-- **Begründung**: 
-- **Preis (ca.)**: 
-- **Status**: ⏳ Offen
-
 ---
 
 ## Gehäuse & Mechanik
@@ -98,13 +77,6 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Preis (ca.)**: Kostenlos
 - **Status**: Ausgewählt
 
-### [Weitere mechanische Komponenten]
-- **Funktion**: 
-- **Spezifikation**: 
-- **Begründung**: 
-- **Preis (ca.)**: 
-- **Status**: ⏳ Offen
-
 ---
 
 ## Sonstiges / Zubehör
@@ -115,13 +87,6 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Begründung**: Notwendig für prototypische Verdrahtung und Verbindung von Sensoren/Display
 - **Preis (ca.)**: 6,20 €
 - **Status**: Ausgewählt
-
-### Komponente 2
-- **Funktion**: 
-- **Spezifikation**: 
-- **Begründung**: 
-- **Preis (ca.)**: 
-- **Status**: ⏳ Optional
 
 ---
 
