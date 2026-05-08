@@ -23,7 +23,7 @@ Aktuell werden alle nötigen Komponenten für das Projekt zusammengesucht und da
 
 ## Links
 
-- Repository: https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki
+- [Repository](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki)
 - [Komponenten](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Komponenten)
 - [Glossar](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Glossar)
 - [Projektbericht](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Projektbericht)
