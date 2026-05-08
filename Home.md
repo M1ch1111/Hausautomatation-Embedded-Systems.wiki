@@ -24,5 +24,6 @@ Aktuell werden alle nötigen Komponenten für das Projekt zusammengesucht und da
 ## Links
 
 - Repository: https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki
-- Board/Issues:
+- Komponenten: https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Komponenten
+- [Komponenten](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Komponenten)
 - Demo:
