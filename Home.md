@@ -7,27 +7,32 @@ Im modernen Alltag mangelt es herkömmlichen Smart-Home-Systemen oft an einer zu
 
 - Michael Wiebe
 
-## Aktueller Stand
+## Status & Planung
 
-Aktuell werden alle nötigen Komponenten für das Projekt zusammengesucht und das Konzept verfeinert. Der nächste Schritt ist die Erstellung eines Designs für die Schlüsselbox.
+**Aktueller Stand:** ⏳ **M1 (Konzept & Planung)** – Komponenten werden zusammengesucht, Konzept verfeinert.
 
-## Meilensteine
+Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.md)**
 
-| Meilenstein | Status | Beschreibung |
-|---|---|---|
-| Konzept & Planung | ⏳ In Bearbeitung | Anforderungen, Systemdesign und Architektur |
-| Prototyp | ⏸️ Geplant | Erste funktionsfähige Version |
-| Integration | ⏸️ Geplant | Integration mit Smart-Home-System |
-| Tests & Validierung | ⏸️ Geplant | Umfangreiche Tests und Nutzer-Feedback |
-| Fertigstellung | ⏸️ Geplant | Final Release |
+## Dokumentation
 
-## Links
+### 📋 Planung & Anforderungen
+- [Projektplan](Plan.md) – Meilensteine, Features, Status
+- [Projektvision](Projektvision.md) – Ziele, Nutzenversprechen, Erfolg
+- [Scope](Scope.md) – In Scope / Out of Scope, Akzeptanzkriterien
+- [Way of Working](Way-of-Working.md) – Workflow, DoD/DoR, KI-Nutzung
 
-- [Repository](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki)
-- [Komponenten](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Komponenten)
-- [Glossar](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Glossar)
-- [Projektbericht](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Projektbericht)
-- [Projektvision](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Projektvision)
-- [Scope](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Scope)
-- [Stakeholderanalyse](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Stakeholderanalyse)
--  [WayOfWorking](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Way-of-Working)
+### 🔧 Technik & Komponenten
+- [Komponenten](Komponenten.md) – Hardware & Software Overview
+- [Glossar](Glossar.md) – Fachbegriffe & Definitionen
+
+### 📊 Analyse & Reporting
+- [Stakeholderanalyse](Stakeholderanalyse.md) – Interessen & Anforderungen
+- [Projektbericht](Projektbericht.md) – Finale Dokumentation
+
+### 🎯 Features
+- [Feature-Template](Feature-Template.md) – Template für neue Features
+- [Features/](Features/) – Detaillierte Feature-Spezifikationen
+
+### 🔗 Externe Links
+- [Repository](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems)
+- [Agent-Workbench](../agent-workbench/projects/semesterprojekt/) – Plan, Decisions, Review-Notes
