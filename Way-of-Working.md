@@ -119,9 +119,3 @@ Eine Funktion / ein Bugfix gilt als fertig, wenn:
 - [ ] Dozierendenabnahme: Wenn relevant – Wiki-Feature-Seite mit Abnahmetabelle + finale Verifikation
 - [ ] Automatisierte Checks definieren (Linting, Build, Tests)
 - [ ] Versionierung: Wie wird vom WIP-Stand zum Release versioniert?
-
----
-
-**Version:** 2.0 (Solo)  
-**Zuletzt aktualisiert:** Mai 2026  
-**Gültig für:** Solo-Entwicklung mit KI-Unterstützung
