@@ -30,3 +30,4 @@ Aktuell werden alle nötigen Komponenten für das Projekt zusammengesucht und da
 - [Projektvision](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Projektvision)
 - [Scope](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Scope)
 - [Stakeholderanalyse](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Stakeholderanalyse)
+-  [WayOfWorking](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Way-of-Working)
