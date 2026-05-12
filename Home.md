@@ -17,20 +17,20 @@ Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.m
 
 ### 📋 Planung & Anforderungen
 - [Projektplan](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Projektbericht) – Meilensteine, Features, Status
-- [Projektvision](Projektvision.md) – Ziele, Nutzenversprechen, Erfolg
-- [Scope](Scope.md) – In Scope / Out of Scope, Akzeptanzkriterien
-- [Way of Working](Way-of-Working.md) – Workflow, DoD/DoR, KI-Nutzung
+- [Projektvision](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Projektvision) – Ziele, Nutzenversprechen, Erfolg
+- [Scope](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Scope) – In Scope / Out of Scope, Akzeptanzkriterien
+- [Way of Working](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Way-of-Working) – Workflow, DoD/DoR, KI-Nutzung
 
 ### 🔧 Technik & Komponenten
-- [Komponenten](Komponenten.md) – Hardware & Software Overview
-- [Glossar](Glossar.md) – Fachbegriffe & Definitionen
+- [Komponenten](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Komponenten) – Hardware & Software Overview
+- [Glossar](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Glossar) – Fachbegriffe & Definitionen
 
 ### 📊 Analyse & Reporting
-- [Stakeholderanalyse](Stakeholderanalyse.md) – Interessen & Anforderungen
-- [Projektbericht](Projektbericht.md) – Finale Dokumentation
+- [Stakeholderanalyse](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Stakeholderanalyse) – Interessen & Anforderungen
+- [Projektbericht](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Projektbericht) – Finale Dokumentation
 
 ### 🎯 Features
-- [Feature-Template](Feature-Template.md) – Template für neue Features
+- [Feature-Template](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Feature-Template) – Template für neue Features
 - [Features/](Features/) – Detaillierte Feature-Spezifikationen
 
 ### 🔗 Externe Links
