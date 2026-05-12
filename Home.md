@@ -16,7 +16,7 @@ Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.m
 ## Dokumentation
 
 ### 📋 Planung & Anforderungen
-- [Projektplan](Plan.md) – Meilensteine, Features, Status
+- [Projektplan](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/UC-Template) – Meilensteine, Features, Status
 - [Projektvision](Projektvision.md) – Ziele, Nutzenversprechen, Erfolg
 - [Scope](Scope.md) – In Scope / Out of Scope, Akzeptanzkriterien
 - [Way of Working](Way-of-Working.md) – Workflow, DoD/DoR, KI-Nutzung
