@@ -19,7 +19,7 @@
 
 ## Meilensteine & Features
 
-### 🎯 **M1: Konzept & Planung** ⏳ In Bearbeitung
+### 🎯 **M1: Konzept & Planung** ✅ Abgeschlossen
 
 **Ziel:** Anforderungen geklärt, Systemdesign und Architektur entschieden.
 
@@ -41,7 +41,7 @@
 
 ---
 
-### 🔧 **M2: Hardware-Prototyp & Basis-Software** ⏸️ Geplant
+### 🔧 **M2: Hardware-Prototyp & Basis-Software** ⏳ In Bearbeitung
 
 **Ziel:** Erste funktionierende Schlüsselbox mit Schlüsselerkennung.
 

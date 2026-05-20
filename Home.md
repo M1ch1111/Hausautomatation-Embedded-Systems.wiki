@@ -9,7 +9,7 @@ Im modernen Alltag mangelt es herkömmlichen Smart-Home-Systemen oft an einer zu
 
 ## Status & Planung
 
-**Aktueller Stand:** ⏳ **M1 (Konzept & Planung)** – Komponenten werden zusammengesucht, Konzept verfeinert.
+**Aktueller Stand:** ⏳ **M2 (Hardware-Prototyp & Basis-Software)** – Komponenten-Tests laufen. Überprüfung, wie die ausgewählten Komponenten funktionieren.
 
 Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.md)**
 
