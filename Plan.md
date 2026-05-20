@@ -19,7 +19,7 @@
 
 ## Meilensteine & Features
 
-### 🎯 **M1: Konzept & Planung** ✅ Abgeschlossen
+### **M1: Konzept & Planung** Abgeschlossen
 
 **Ziel:** Anforderungen geklärt, Systemdesign und Architektur entschieden.
 
@@ -41,7 +41,7 @@
 
 ---
 
-### 🔧 **M2: Hardware-Prototyp & Basis-Software** ⏳ In Bearbeitung
+### **M2: Hardware-Prototyp & Basis-Software** ⏳ In Bearbeitung
 
 **Ziel:** Erste funktionierende Schlüsselbox mit Schlüsselerkennung.
 
@@ -64,7 +64,7 @@
 
 ---
 
-### 📊 **M3: Personalisierung & Informationen** ⏸️ Geplant
+### **M3: Personalisierung & Informationen** ⏸️ Geplant
 
 **Ziel:** Mehrnutzer-Unterstützung, Tagesinformationen anzeigen.
 
@@ -87,7 +87,7 @@
 
 ---
 
-### ✅ **M4: Tests, Validierung & Dokumentation** ⏸️ Geplant
+### **M4: Tests, Validierung & Dokumentation** ⏸️ Geplant
 
 **Ziel:** Stabilität, Dokumentation, Live-Demo vorbereitet.
 
@@ -112,7 +112,7 @@
 
 ---
 
-### 🎁 **M5: Fertigstellung & Release** ⏸️ Geplant
+### **M5: Fertigstellung & Release** ⏸️ Geplant
 
 **Ziel:** Final Release, Dokumentation abgeschlossen.
 
@@ -128,28 +128,6 @@
 
 ---
 
-## Abhängigkeiten & Kritische Pfade
-
-```
-M1 (Planung)
-    ├── M2 (Hardware + Basis-Software)
-    │   ├── F2.1 (Schlüsselerkennung) ← KRITISCH
-    │   ├── F2.2 (Warnung)
-    │   └── F2.3 (Display)
-    │
-    ├── M3 (Personalisierung)
-    │   ├── F3.1 (Nutzer-Erkennung) ← abhängig von F2.1
-    │   ├── F3.2 (Smart-Home-Anbindung)
-    │   └── F3.3 (Tagesinformationen)
-    │
-    ├── M4 (Tests & Doku)
-    └── M5 (Release)
-```
-
-**Kritischer Pfad:** F2.1 (Schlüsselerkennung) blockiert F3.1 (Nutzer-Erkennung)
-
----
-
 ## Erfolgskriterien
 
 Siehe [Scope.md → Akzeptanz](Scope.md#akzeptanz-grobe-kriterien)
@@ -159,19 +137,6 @@ Siehe [Scope.md → Akzeptanz](Scope.md#akzeptanz-grobe-kriterien)
 - ✅ Personalisierung für 5 Nutzer
 - ✅ Stabil über mehrere Tage
 - ✅ Dokumentation + Demo
-
----
-
-## Status-Legende
-
-| Symbol | Bedeutung |
-|---|---|
-| 🔄 | Offen – noch nicht gestartet |
-| ⏳ | In Arbeit – aktuelle Entwicklung |
-| 🔍 | Review – wartet auf Code-Review/Abnahme |
-| ✅ | Fertig – Abnahme abgeschlossen |
-| ❌ | Blockiert – externe Abhängigkeit fehlt |
-| ⏸️ | Geplant – für späteren Meilenstein |
 
 ---
 
