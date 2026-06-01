@@ -75,7 +75,7 @@ Dieses Dokument definiert klar die Grenzen des Semesterprojekts "Smarte Schlüss
 - [ ] Schlüsselbox erkennt zuverlässig, ob Schlüssel vorhanden sind
 - [ ] System warnt aktiv vor dem Verlassen ohne Schlüssel
 - [ ] Tagesinformationen werden auf dem Display angezeigt
-- [ ] Personalisierung funktioniert für mindestens 2 Nutzer
+- [ ] Personalisierung funktioniert für mindestens 5 Nutzer
 - [ ] Keine kritischen Fehler während normaler Nutzung
 
 ### Nicht-Funktional

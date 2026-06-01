@@ -25,8 +25,6 @@ Festhaltung der persönlichen Arbeitsweise: wie wird geplant, implementiert, get
 | Backlog-Verwaltung | `agent-workbench/projects/semesterprojekt/plan.md` – zentrale Planung |
 | Priorisierung | Features/Bugs nach Projektziel geordnet, aktuelle Iteration markiert |
 | Fortschritt-Tracking | Status in `plan.md` (offen → in-progress → review → ✅), Details in Subdateien |
-| Decisions & Questions | `decisions.md` für Arch-Entscheidungen, `open-questions.md` für Blockers |
-| Review-Notizen | `review-notes.md` – Lessons Learned, Verbesserungen nach Iteration |
 
 ---
 

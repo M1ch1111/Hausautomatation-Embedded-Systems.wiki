@@ -13,7 +13,7 @@
 | **Team** | Michael Wiebe|
 | **Start** | SoSe 2026 |
 | **Abgabe** | [Semesterende] |
-| **Status** | ⏳ In Bearbeitung – Konzeptphase |
+| **Status** | ⏳ In Bearbeitung – Hardware & Prototyp Phase (M2) |
 
 ---
 
@@ -25,16 +25,16 @@
 
 **Features:**
 
-- [ ] **F1.1:** Systemarchitektur definiert
+- [x] **F1.1:** Systemarchitektur definiert
   - Komponenten-Übersicht: [Komponenten.md](Komponenten.md)
   - Entscheidungen: [agent-workbench/decisions.md](../agent-workbench/projects/semesterprojekt/decisions.md)
 
-- [ ] **F1.2:** Anforderungen dokumentiert
+- [x] **F1.2:** Anforderungen dokumentiert
   - In Scope: [Scope.md](Scope.md#in-scope)
   - Out of Scope: [Scope.md](Scope.md#out-of-scope)
   - Glossar: [Glossar.md](Glossar.md)
 
-- [ ] **F1.3:** Technik-Stack ausgewählt
+- [x] **F1.3:** Technik-Stack ausgewählt
   - Hardware-Komponenten
   - Software-Framework
   - Smart-Home-Integration (Schnittstelle)
@@ -130,13 +130,7 @@
 
 ## Erfolgskriterien
 
-Siehe [Scope.md → Akzeptanz](Scope.md#akzeptanz-grobe-kriterien)
-
-- ✅ Schlüsselbox erkennt zuverlässig die Schlüssel
-- ✅ Warnung funktioniert
-- ✅ Personalisierung für 5 Nutzer
-- ✅ Stabil über mehrere Tage
-- ✅ Dokumentation + Demo
+Siehe [Scope.md → Akzeptanzkriterien](Scope.md#akzeptanz-grobe-kriterien)
 
 ---
 

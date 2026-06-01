@@ -32,14 +32,9 @@ Das Projekt soll insbesondere folgende Mehrwerte liefern:
 
 ## Abgrenzung
 
-Nicht Teil der ersten Version sind:
+Nicht Teil der ersten Version: Cloud-Integration, Mobile App, externe Smart-Home-Integration, Sprachsteuerung, ML, Kamera-Erkennung.
 
-- Cloud-Integration oder Datenübertragung nach außen
-- Mobile App oder Remote-Zugriff
-- Integration mit externen Smart-Home-Plattformen (z.B. Home Assistant, SmartThings)
-- Sprachsteuerung oder fortgeschrittene Sensoren
-- Machine Learning und Muster-Erkennung
-- Kamera-basierte Erkennung
+→ Detailierte In/Out Scope: [Scope.md](Scope.md#out-of-scope)
 
 ---
 
