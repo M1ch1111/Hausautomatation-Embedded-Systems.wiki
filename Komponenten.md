@@ -6,6 +6,39 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 
 ---
 
+## 🔄 Funktionale Architektur & Zusammenspiel
+
+Die Smarte Schlüsselbox ist **räumlich verteilt** und kommuniziert über **MQTT**:
+
+### Räumliche Aufteilung:
+- **In der Schlüsselbox** (gleicher Raum):
+  - RFID-Lesegerät → Sensoren
+  - Reed-Sensor → Status Schlüssel vorhanden
+  - LCD-Display → Benutzer-Feedback
+  - **ESP32** → Zentrale Kommunikationsschnittstelle
+  - Lochrasterplatine (verlötet) → Verbindung aller Komponenten
+  - Stromversorgung über Netzteil am ESP
+
+- **In anderem Raum**:
+  - **Raspberry Pi** → Zentrale Intelligenz & Home Assistant
+  - Separate Stromversorgung (USB-C Netzteil)
+
+### Ablauf (mit MQTT-Kommunikation):
+1. **Sensor-Erfassung**: RFID-Lesegerät und Reed-Sensor werden vom ESP **alle paar Sekunden** abgefragt
+2. **Daten-Versand**: ESP sendet Sensor-Daten über **WiFi/MQTT** an Raspberry Pi:
+   - Topic: z.B. `home/schluesselbox/rfid` → neue RFID-ID
+   - Topic: z.B. `home/schluesselbox/reed` → Schlüssel da/nicht da
+3. **Zentrale Verarbeitung**: Raspberry Pi empfängt MQTT-Nachrichten und entscheidet:
+   - Welche Smart-Home-Einstellungen für diese Person?
+   - Sollte eine Warnung gezeigt werden?
+   - Welche Informationen sollen angezeigt werden?
+4. **Feedback an Display**: Raspberry Pi sendet Antwort-Nachricht per MQTT:
+   - Topic: z.B. `home/schluesselbox/display` → Text & RGB-Farbe
+5. **Display-Ausgabe**: ESP empfängt die MQTT-Nachricht und zeigt sie auf dem LCD an
+6. **Smart-Home-Automatisierung**: Raspberry Pi steuert parallel über Home Assistant andere Geräte
+
+---
+
 ## Mikrocontroller / Single Board Computer
 
 ### Raspberry Pi 5 2GB RAM
@@ -14,6 +47,22 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Begründung**: Ausreichend Performance für Home Assistant, GPIO-Pins für Sensoren/Display, etablierte Community
 - **Preis (ca.)**: 68,90 €
 - **Status**: Ausgewählt
+
+**📌 Erklärung im Projekt:**
+Der Raspberry Pi ist das "Gehirn" der Schlüsselbox. Er sitzt in einem anderen Raum und tut folgendes:
+- Läuft **Home Assistant** → Zentrale Smart-Home-Automatisierungsplattform
+- **Empfängt MQTT-Nachrichten** vom ESP über WiFi:
+  - RFID-IDs (wer greift den Schlüssel?)
+  - Reed-Sensor-Status (Schlüssel vorhanden ja/nein?)
+- **Trifft Entscheidungen**: Anhand der erkannten Person und des Schlüssel-Status:
+  - Welche Smart-Home-Einstellungen passen?
+  - Sollte eine Warnung gesendet werden?
+  - Welche Informationen sollen angezeigt werden?
+- **Sendet Befehle per MQTT** an den ESP:
+  - Display-Text und Farbe (z.B. "⚠️ Schlüssel vergessen!" in Rot)
+  - Aktionen für das Smart Home (Heizung, Licht, etc.)
+- **Speichert Daten**: Protokolliert alle Zugriffe für Auswertung und Debugging
+- **Separate Stromversorgung**: Läuft auf eigenem USB-C Netzteil in anderem Raum
 
 ---
 
@@ -26,12 +75,30 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Preis (ca.)**: 12,00 €
 - **Status**: Ausgewählt
 
+**📌 Erklärung im Projekt:**
+Das RFID-Lesegerät ist die "Erkennungs-Augen" der Schlüsselbox. Es:
+- **Kontinuierliches Scanning**: Wird vom ESP **alle paar Sekunden** abgefragt, ob ein Schlüssel in der Nähe ist
+- **Erkennt Schlüssel automatisch**: Jeder Schlüssel hat ein RFID-Tag mit eindeutiger ID
+- **Identifiziert den Nutzer**: Die RFID-ID verrät dem System, wer gerade den Schlüssel nimmt (Michael, Partner, etc.)
+- **SPI-Kommunikation**: Läuft über **verlötete Jumper auf Lochrasterplatine** direkt zum ESP (schnell und zuverlässig)
+- **Daten an ESP**: Der ESP sammelt die RFID-IDs und sendet sie per **MQTT an Raspberry Pi** (Topic: `home/schluesselbox/rfid`)
+- **Ermöglicht Personalisierung**: Unterschiedliche Nutzer → unterschiedliche Smart-Home-Einstellungen & Informationen
+
 ### Reed-Sensor (Magnetschalter)
 - **Funktion**: Erkennung, ob Schlüssel in der Box vorhanden sind (mechanischer Kontakt)
 - **Spezifikation**: Reed-Kontakt, Bereich 11-16mm, Schaltleistung 10W, Abmessungen 23x14,6x6mm, SPST-NO Konfiguration, 0,5A Umschaltstrom, IP68, max. 110V Schaltspannung
 - **Begründung**: Redundante Methode zur Bestätigung von Schlüssel-Präsenz, robust und wartungsarm
 - **Preis (ca.)**: 3,80 €
 - **Status**: Ausgewählt
+
+**📌 Erklärung im Projekt:**
+Der Reed-Sensor ist die "Sicherheits-Funktion" gegen Schlüsselvergessen. Funktionsweise:
+- **Mechanischer Kontakt**: Magnet am Schlüsselbund → Kontakt schließt sich, wenn Schlüssel in der Box liegt
+- **Regelmäßige Abfrage**: Der ESP fragt den Reed-Sensor **alle paar Sekunden** ab
+- **Status-Überprüfung**: Raspberry Pi erfährt per MQTT (Topic: `home/schluesselbox/reed`), ob Schlüssel da sind oder nicht
+- **Warnung vor Vergessen**: Wenn Nutzer das Haus verlassen will (erkannt durch RFID) aber Schlüssel noch in Box sind → rote Warnung auf Display
+- **Redundanz**: Falls RFID ausfällt, liefert Reed-Sensor trotzdem verlässliche Basis-Information
+- **Einfach und robust**: Mechanischer Kontakt, keine Elektronik → funktioniert immer, auch bei Stromausfällen
 
 ---
 
@@ -44,6 +111,18 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Preis (ca.)**: 13,90 €
 - **Status**: Ausgewählt
 
+**📌 Erklärung im Projekt:**
+Das LCD-Display ist die "Informations-Schnittstelle" zwischen Schlüsselbox und Nutzer. Es:
+- **Hängt am ESP32**: Nicht direkt am Raspberry Pi, sondern über Lochrasterplatine mit dem ESP verlötet
+- **Empfängt Daten per MQTT**: Der ESP abonniert das MQTT-Topic `home/schluesselbox/display` vom Raspberry Pi
+- **Zeigt Tagesinformationen**: Wetter, Müllabfuhr heute, Termine, personalisierte Meldungen (je nach erkanntem Nutzer)
+- **Warnt vor Schlüsselvergessen**: Rotes Backlight + Textmeldung, wenn Nutzer ohne Schlüssel gehen will
+- **Visuelles Feedback durch Farben**:
+  - Grün = Alles ok, Schlüssel vorhanden
+  - Rot = ⚠️ Warnung, Schlüssel vergessen!
+  - Blau = Andere Info/Status
+- **I2C-Kommunikation**: Verbindung ESP ↔ Display über 2 Drähte (verlötet auf Lochrasterplatine)
+
 ---
 
 ## Konnektivität
@@ -54,6 +133,21 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Begründung**: Ergänzung zum Raspberry Pi für dezentrale Verarbeitung oder als Redundanz, WiFi/Bluetooth für Konnektivität
 - **Preis (ca.)**: 6,00 €
 - **Status**: Ausgewählt
+
+**📌 Erklärung im Projekt:**
+Der ESP32 ist die **zentrale Kommunikationsschnittstelle** zwischen Sensoren und Raspberry Pi:
+- **Nicht ein Backup**, sondern das Herzstück der Datenerfassung in der Box
+- **Hauptaufgaben**:
+  - Fragt **alle paar Sekunden** RFID-Lesegerät und Reed-Sensor ab (über SPI und GPIO)
+  - Sammelt die Sensor-Daten
+  - Sendet sie per **WiFi/MQTT zum Raspberry Pi** (in anderem Raum)
+- **MQTT-Publisher**: Veröffentlicht Daten auf Topics:
+  - `home/schluesselbox/rfid` → neue RFID-ID erkannt
+  - `home/schluesselbox/reed` → Schlüssel da/nicht da
+- **MQTT-Subscriber**: Abonniert Topic für Display-Befehle:
+  - `home/schluesselbox/display` → erhält Text & Farbe vom Raspberry Pi
+- **Stromversorgung für Box**: Der ESP hat ein separates Netzteil und versorgt alle Komponenten in der Box mit Strom (RFID, Reed-Sensor, Display, Kabel)
+- **Lochrasterplatine**: Alle Sensoren und das Display sind verlötet auf einer Lochrasterplatine, die mit dem ESP verbunden ist
 
 ---
 
@@ -66,6 +160,25 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Preis (ca.)**: TBD
 - **Status**: Zu kaufen
 
+**📌 Erklärung im Projekt:**
+Die Stromversorgung ist die "Lebensader" des Gesamtsystems mit **zwei separaten Netzteilen**:
+
+1. **Netz für Schlüsselbox** (in der Box):
+   - Netzteil am ESP versorgt alle Komponenten in der Box
+   - RFID-Lesegerät: 3,3V / ~20mA
+   - Reed-Sensor: 3,3V / ~1mA
+   - LCD-Display: 3,3V oder 5V / ~30mA
+   - Jumper-Kabel auf Lochrasterplatine: Verbindungen
+   - Vorteil: Räumliche Trennung, ESP-Netzteil sitzt nah bei den Sensoren
+
+2. **Netz für Raspberry Pi** (anderer Raum):
+   - USB-C Netzteil 15W+ für Raspberry Pi
+   - Separate Stromversorgung, nicht abhängig von der Box
+   - Vorteil: Raspberry Pi läuft auch wenn Box ausgeschaltet ist
+
+- **Stabilität essentiell**: Schwankungen können zu Fehlern bei Sensor-Erfassung führen
+- **Kommunikation über WiFi/MQTT**: Die beiden Netzteile sind räumlich und elektrisch unabhängig, kommunizieren nur drahtlos
+
 ---
 
 ## Gehäuse & Mechanik
@@ -77,6 +190,26 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Preis (ca.)**: Kostenlos
 - **Status**: Ausgewählt
 
+**📌 Erklärung im Projekt:**
+Das Gehäuse ist das "physische Fundament" der Schlüsselbox:
+- **Inhalt der Box**: Nur diese Komponenten:
+  - RFID-Lesegerät (oben oder vorne)
+  - Reed-Sensoren (an den Schlüsselhaken)
+  - LCD-Display (auf der Vorderseite)
+  - **ESP32** mit Lochrasterplatine (hinten in der Box)
+  - Netzteil für die Box (in Steckdose neben der Box, nicht in der Box)
+  
+- **Was NICHT in der Box sitzt**:
+  - Raspberry Pi → sitzt in anderem Raum auf eigenem Netzteil
+  - Raspberry Pi Netzteil → sitzt in anderem Raum
+  
+- **Funktionen des Gehäuses**:
+  - Schlüsselspeicher: Hauptfunktion - Schlüssel werden hier aufbewahrt
+  - Sensor-Halterungen: Sichere Befestigung aller Komponenten
+  - Schutz: Elektronik und Kabel sind geschützt vor Staub und physischen Beschädigungen
+  - Benutzerfreundlichkeit: Klare Struktur - Schlüssel rein, Infos ablesen, fertig
+  - Aesthetik: Sieht wie ein modernes Smart-Home-Gerät aus
+
 ---
 
 ## Sonstiges / Zubehör
@@ -87,6 +220,21 @@ Dieses Dokument listet alle geplanten Komponenten für die Smarte Schlüsselbox 
 - **Begründung**: Notwendig für prototypische Verdrahtung und Verbindung von Sensoren/Display
 - **Preis (ca.)**: 6,20 €
 - **Status**: Ausgewählt
+
+**📌 Erklärung im Projekt:**
+Jumper-Kabel und Lochrasterplatine sind die "Nervenbahnen" des Systems in der Box:
+- **Nicht einfach lose Kabel**: Alle Verbindungen sind **verlötet auf einer Lochrasterplatine**
+- **Verbindungen auf der Platine**:
+  - RFID-Lesegerät → ESP über SPI (GND, 3.3V, SCLK, MOSI, MISO, CS)
+  - Reed-Sensor → ESP über GPIO (GND, Signal)
+  - LCD-Display → ESP über I2C (GND, SDA, SCL, 5V/3.3V)
+  - Stromversorgung: 3,3V und 5V Leitungen von Netzteil zu allen Komponenten
+  - Masse: Gemeinsame GND-Verbindung aller Komponenten (kritisch!)
+- **Vorteil der Lochrasterplatine**:
+  - Stabil und dauerhaft → keine wackelnden Kontakte
+  - Kompakt → passt in die Box
+  - Wartbar → alle Verbindungen sichtbar und nachvollziehbar
+  - Prototyping → bei Bedarf Komponenten austauschbar
 
 ---
 
