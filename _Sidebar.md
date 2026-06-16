@@ -1,16 +1,16 @@
 # Smarte Schlüsselbox Wiki
 
-## 🎯 Überblick
+## Überblick
 - [Home](Home)
 - [Projektvision](Projektvision)
 
-## 📋 Planung & Anforderungen
+## Planung & Anforderungen
 - [Projektplan](Plan)
 - [Scope](Scope)
 - [Way of Working](Way-of-Working)
 - [Stakeholderanalyse](Stakeholderanalyse)
 
-## 🔧 Technik & Komponenten
+## Technik & Komponenten
 - [Komponenten](Komponenten)
 - [Software](Software)
 - [Architektur-Entscheidungen](Architektur-Entscheidungen)
@@ -20,16 +20,16 @@
   - [ADR04: Räumlich verteilt](ADR04-Raeumlich-verteilt)
 - [Glossar](Glossar)
 
-## 🎯 Features & Anforderungen
+## Features & Anforderungen
 - [Features](Features)
 - [Feature-Template](Feature-Template)
 - [Use Cases](UC-Template)
 - [Anforderungen](REQ-Template)
 
-## 📊 Dokumentation
+## Dokumentation
 - [Projektbericht](Projektbericht)
 - [Lessons Learned](Projektbericht#lessons-learned)
 
 ---
 
-**Status:** ⏳ M2 - Hardware-Prototyp & Basis-Software
+**Status:** M2 - Hardware-Prototyp & Basis-Software
