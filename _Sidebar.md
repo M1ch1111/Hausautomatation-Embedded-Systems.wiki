@@ -1,13 +1,14 @@
 # Smarte Schlüsselbox Wiki
 
-## Überblick
+## Einstieg
 - [Home](Home)
 - [Projektvision](Projektvision)
-
-## Planung & Anforderungen
-- [Projektplan](Plan)
 - [Scope](Scope)
+- [Glossar](Glossar)
 - [Way of Working](Way-of-Working)
+
+## Planung
+- [Projektplan & Backlog](Plan)
 - [Stakeholderanalyse](Stakeholderanalyse)
 
 ## Technik & Komponenten
@@ -18,17 +19,19 @@
   - [ADR02: ESP32 als Schnittstelle](ADR02-ESP32-Schnittstelle)
   - [ADR03: Lochrasterplatine](ADR03-Lochrasterplatine)
   - [ADR04: Räumlich verteilt](ADR04-Raeumlich-verteilt)
-- [Glossar](Glossar)
 
-## Features & Anforderungen
+## Anforderungen & Features
 - [Features](Features)
-- [Feature-Template](Feature-Template)
 - [Use Cases](UC-Template)
 - [Anforderungen](REQ-Template)
 
 ## Dokumentation
 - [Projektbericht](Projektbericht)
-- [Lessons Learned](Projektbericht#lessons-learned)
+
+## Vorlagen & Templates
+- [Feature-Template](Feature-Template)
+- [Use-Case-Template](UC-Template)
+- [Anforderungs-Template](REQ-Template)
 
 ---
 
