@@ -12,9 +12,9 @@ Die Smarte Schlüsselbox ist **räumlich verteilt** und kommuniziert über **MQT
 
 ### Räumliche Aufteilung:
 - **In der Schlüsselbox** (gleicher Raum):
-  - RFID-Lesegerät → Sensoren
-  - Reed-Sensor → Status Schlüssel vorhanden
-  - LCD-Display → Benutzer-Feedback
+  - RFID-Lesegerät → Erkennung welcher Schlüssel gerade genommen wird
+  - Reed-Sensor → Haustür-Status (offen/geschlossen)
+  - LCD-Display → Benutzer-Feedback (Wetter, Müll, Infos)
   - **ESP32** → Zentrale Kommunikationsschnittstelle
   - Lochrasterplatine (verlötet) → Verbindung aller Komponenten
   - Stromversorgung über Netzteil am ESP
@@ -44,11 +44,11 @@ Die Smarte Schlüsselbox ist **räumlich verteilt** und kommuniziert über **MQT
 
 ## Mikrocontroller / Single Board Computer
 
-### Raspberry Pi 5 2GB RAM
+### Raspberry Pi 3 B+
 - **Funktion**: Zentrale Computing-Einheit, läuft Webanwendung und MQTT-Broker
-- **Spezifikation**: Broadcom BCM2712 Quad-Core ARM Cortex-A76, 2GB RAM, WiFi 802.11ac, Bluetooth 5.3, 40-Pin GPIO
-- **Begründung**: Ausreichend Performance für Webanwendung, MQTT-Broker und GPIO-Pins, etablierte Community
-- **Preis (ca.)**: 68,90 €
+- **Spezifikation**: Broadcom BCM2835 Quad-Core ARM Cortex-A53 1.4GHz, 1GB RAM, WiFi 802.11ac, Bluetooth 4.2, 40-Pin GPIO
+- **Begründung**: Ausreichend Performance für Webanwendung und MQTT-Broker, etablierte Community, kostengünstig
+- **Preis (ca.)**: 45,00 €
 - **Status**: Ausgewählt
 
 **📌 Erklärung im Projekt:**
@@ -57,14 +57,14 @@ Der Raspberry Pi ist das "Gehirn" der Schlüsselbox. Er sitzt in einem anderen R
 - Läuft **MQTT-Broker** → Zentrale Message-Vermittlung (z.B. mosquitto)
 - **Empfängt MQTT-Nachrichten** vom ESP über WiFi:
   - RFID-IDs (wer greift den Schlüssel?)
-  - Reed-Sensor-Status (Schlüssel vorhanden ja/nein?)
-- **Verarbeitet Daten**: Anhand der erkannten Person und des Schlüssel-Status:
+  - Türstatus vom Reed-Sensor (Haustür offen/geschlossen?)
+- **Verarbeitet Daten**: Anhand der erkannten Person und des Türstatus:
   - Welche Informationen sollen angezeigt werden?
   - Sollte eine Warnung gesendet werden?
   - Welche Smart-Home-Einstellungen passen?
-- **Sendet Befehle per MQTT** an den ESP:
-  - Display-Text und Farbe (z.B. "⚠️ Schlüssel vergessen!" in Rot)
-  - Aktionen für Smart-Home-Geräte
+- **Sendet Informationen per MQTT** an den ESP:
+  - Wetter-Infos (z.B. "Sonnig 24°C") zum Anzeigen auf LCD
+  - Müllplan (z.B. "Restmüll heute") zum Anzeigen auf LCD
 - **Hostet Webanwendung**: Browser können über HTTP/HTTPS zugreifen
 - **Speichert Daten**: Protokolliert alle Zugriffe für Auswertung und Debugging
 - **Separate Stromversorgung**: Läuft auf eigenem USB-C Netzteil in anderem Raum
@@ -90,20 +90,20 @@ Das RFID-Lesegerät ist die "Erkennungs-Augen" der Schlüsselbox. Es:
 - **Ermöglicht Personalisierung**: Unterschiedliche Nutzer → unterschiedliche Smart-Home-Einstellungen & Informationen
 
 ### Reed-Sensor (Magnetschalter)
-- **Funktion**: Erkennung, ob Schlüssel in der Box vorhanden sind (mechanischer Kontakt)
+- **Funktion**: Erkennung, ob die Haustür gerade offen steht oder nicht
 - **Spezifikation**: Reed-Kontakt, Bereich 11-16mm, Schaltleistung 10W, Abmessungen 23x14,6x6mm, SPST-NO Konfiguration, 0,5A Umschaltstrom, IP68, max. 110V Schaltspannung
-- **Begründung**: Redundante Methode zur Bestätigung von Schlüssel-Präsenz, robust und wartungsarm
+- **Begründung**: Robust und wartungsarm, zuverlässig zur Überprüfung des Türstatus
 - **Preis (ca.)**: 3,80 €
 - **Status**: Ausgewählt
 
 **📌 Erklärung im Projekt:**
-Der Reed-Sensor ist die "Sicherheits-Funktion" gegen Schlüsselvergessen. Funktionsweise:
-- **Mechanischer Kontakt**: Magnet am Schlüsselbund → Kontakt schließt sich, wenn Schlüssel in der Box liegt
-- **Regelmäßige Abfrage**: Der ESP fragt den Reed-Sensor **alle paar Sekunden** ab
-- **Status-Überprüfung**: Raspberry Pi erfährt per MQTT (Topic: `schluesselbox/tuer`, Werte: `offen` oder `geschlossen`), ob Tür offen ist oder nicht
-- **Warnung vor Vergessen**: Wenn Nutzer das Haus verlassen will (erkannt durch RFID) aber Tür noch offen ist → rote Warnung auf Display
-- **Redundanz**: Falls RFID ausfällt, liefert Reed-Sensor trotzdem verlässliche Basis-Information
+Der Reed-Sensor ist die "Türstatus-Überwachung" der Schlüsselbox. Funktionsweise:
+- **Mechanischer Kontakt**: Magnet an der Boxklappе → Kontakt schließt sich, wenn Tür geschlossen ist
+- **Regelmäßige Abfrage**: Der ESP fragt den Reed-Sensor **alle paar Sekunden** ab und sendet den Status an den Raspi
+- **Status-Übermittlung**: ESP sendet per MQTT (Topic: `schluesselbox/tuer`, Werte: `offen` oder `geschlossen`)
+- **Haustür-Überwachung**: Der Raspi weiß, ob die Haustür gerade offen steht oder nicht
 - **Einfach und robust**: Mechanischer Kontakt, keine Elektronik → funktioniert immer, auch bei Stromausfällen
+- **Hängt am ESP32**: Verbindung über GPIO-Pin auf Lochrasterplatine
 
 ---
 
@@ -118,16 +118,12 @@ Der Reed-Sensor ist die "Sicherheits-Funktion" gegen Schlüsselvergessen. Funkti
 
 **📌 Erklärung im Projekt:**
 Das LCD-Display ist die "Informations-Schnittstelle" zwischen Schlüsselbox und Nutzer. Es:
-- **Hängt am ESP32**: Nicht direkt am Raspberry Pi, sondern über Lochrasterplatine mit dem ESP verlötet
-- **Empfängt Daten per MQTT**: Der ESP abonniert MQTT-Topics vom Raspberry Pi:
+- **Hängt am ESP32**: Über Lochrasterplatine mit dem ESP verlötet (I2C-Verbindung)
+- **Empfängt Informationen vom Raspberry Pi per MQTT**: Der ESP abonniert MQTT-Topics:
   - `schluesselbox/wetter` (z.B. "Sonnig 24°C")
   - `schluesselbox/muell` (z.B. "Restmüll", "Papiertonne")
-- **Zeigt Tagesinformationen**: Wetter, Müllabfuhr heute, Termine, personalisierte Meldungen (je nach erkanntem Nutzer)
-- **Warnt vor Schlüsselvergessen**: Rotes Backlight + Textmeldung, wenn Nutzer ohne Schlüssel gehen will
-- **Visuelles Feedback durch Farben**:
-  - Grün = Alles ok, Schlüssel vorhanden
-  - Rot = ⚠️ Warnung, Schlüssel vergessen!
-  - Blau = Andere Info/Status
+- **Zeigt Tagesinformationen**: Wetter, Müllabfuhr heute, je nach erkanntem Nutzer personalisierte Infos
+- **Verarbeitet Infos lokal**: Der ESP entscheidet, wie die empfangenen Infos dargestellt werden
 - **I2C-Kommunikation**: Verbindung ESP ↔ Display über 2 Drähte (verlötet auf Lochrasterplatine)
 
 ---
