@@ -46,4 +46,4 @@
 
 ---
 
-**Status:** M2 - Hardware-Prototyp & Basis-Software
+**Status:** ⏳ M2 (Finalisierung) – Software fertig, Hardware montiert, Tests laufen

@@ -11,7 +11,7 @@ Detailed: → [Projektvision.md](Projektvision.md)
 
 ## Status & Planung
 
-**Aktueller Stand:** ⏳ **M2 (Hardware-Prototyp & Basis-Software)** – Komponenten-Tests laufen. Überprüfung, wie die ausgewählten Komponenten funktionieren.
+**Aktueller Stand:** ⏳ **M2 (Finalisierung)** – Software implementiert, Hardware zusammengebaut, Tests & 3D-Gehäuse-Integration laufen.
 
 Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.md)**
 
@@ -35,7 +35,7 @@ Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.m
 
 ### 🎯 Features
 - [Feature-Template](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Feature-Template) – Template für neue Features
-- [Features/](Features/) – Detaillierte Feature-Spezifikationen
+- [Features Übersicht](Features) – Detaillierte Feature-Spezifikationen (F01-F11)
 
 ### 🔗 Externe Links
 - [Repository](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems)

@@ -13,7 +13,7 @@
 | **Team** | Michael Wiebe|
 | **Start** | SoSe 2026 |
 | **Abgabe** | [Semesterende] |
-| **Status** | ⏳ In Bearbeitung – Hardware & Prototyp Phase (M2) |
+| **Status** | ⏳ M2 (Finalisierung) – Software fertiggestellt, Hardware montiert, Tests & Gehäuse-Integration |
 
 ---
 
@@ -41,25 +41,32 @@
 
 ---
 
-### **M2: Hardware-Prototyp & Basis-Software** ⏳ In Bearbeitung
+### **M2: Hardware-Prototyp & Basis-Software** ✅ Abgeschlossen → M2+ Finalisierung ⏳
 
-**Ziel:** Erste funktionierende Schlüsselbox mit Schlüsselerkennung.
+**Ziel:** Prototyp fertiggestellt, Software implementiert, Hardware montiert. Nun: Tests durchführen, 3D-Gehäuse-Integration, finale Validierung.
+
+**Ziel:** Erste funktionierende Schlüsselbox mit Schlüsselerkennung und Warnung.
 
 **Features:**
 
-- [ ] **F2.1:** Schlüsselerkennung (RFID/NFC)
-  - Wiki: [Features/Schlüsselerkennung.md](Features/Schlüsselerkennung.md)
-  - Anforderung: Zuverlässige Erkennung
+- [ ] **F01:** RFID-basierte Personalisierung
+  - Wiki: [F01-RFID-Personalisierung](F01-RFID-Personalisierung)
+  - Anforderung: RFID erkennt min. 5 Schlüssel, Zuordnung zu Personen
   - Status: 🔄 Offen
 
-- [ ] **F2.2:** Warnung vor Schlüsselverlust
-  - Wiki: [Features/Warnung-Schlüsselverlust.md](Features/Warnung-Schlüsselverlust.md)
+- [ ] **F03:** Türöffnungs-Erkennung
+  - Wiki: [F03-Türöffnungs-Erkennung](F03-Türöffnungs-Erkennung)
+  - Anforderung: Reed-Sensor erkennt offen/geschlossen
+  - Status: 🔄 Offen
+
+- [ ] **F04:** Status-Management
+  - Wiki: [F04-Status-Management](F04-Status-Management)
+  - Anforderung: Status-Modi (normalbetrieb, alarm, stummgeschaltet)
+  - Status: 🔄 Offen
+
+- [ ] **F05:** Warnung vor Schlüsselvergessen
+  - Wiki: [F05-Warnung-Schlüsselvergessen](F05-Warnung-Schlüsselvergessen)
   - Anforderung: Aktive Warnung bei Hausverlass ohne Schlüssel
-  - Status: 🔄 Offen
-
-- [ ] **F2.3:** Display-Integration & UI
-  - Wiki: [Features/Display-UI.md](Features/Display-UI.md)
-  - Anforderung: Basis-Interface
   - Status: 🔄 Offen
 
 ---
@@ -70,19 +77,24 @@
 
 **Features:**
 
-- [ ] **F3.1:** Nutzer-Erkennung (min. 2 Nutzer)
-  - Wiki: [Features/Nutzer-Erkennung.md](Features/Nutzer-Erkennung.md)
-  - Anforderung: Automatische Erkennung, wer das Haus betritt
+- [ ] **F02:** Mehrbenutzer-Unterstützung
+  - Wiki: [F02-Mehrbenutzer-Unterstützung](F02-Mehrbenutzer-Unterstützung)
+  - Anforderung: Min. 5 Schlüssel gleichzeitig verwalten
   - Status: 🔄 Offen
 
-- [ ] **F3.2:** Personalisierte Smart-Home-Einstellungen
-  - Wiki: [Features/Personalisierung.md](Features/Personalisierung.md)
-  - Anforderung: Heizung, Licht an Nutzer anpassen
+- [ ] **F06:** Alarm-Stummschalt-Funktion
+  - Wiki: [F06-Alarm-Stummschalt](F06-Alarm-Stummschalt)
+  - Anforderung: Button und Dashboard Stummschaltung
   - Status: 🔄 Offen
 
-- [ ] **F3.3:** Tagesinformationen (Wetter, Müllabfuhr, etc.)
-  - Wiki: [Features/Tagesinformationen.md](Features/Tagesinformationen.md)
-  - Anforderung: Wetter + individualisierte Daten anzeigen
+- [ ] **F07:** Wetter-Anzeige
+  - Wiki: [F07-Wetter-Anzeige](F07-Wetter-Anzeige)
+  - Anforderung: Aktuelle Wetter-Infos auf LCD
+  - Status: 🔄 Offen
+
+- [ ] **F08:** Müllabfuhr-Kalender
+  - Wiki: [F08-Müllabfuhr-Kalender](F08-Müllabfuhr-Kalender)
+  - Anforderung: Müllplan auf LCD anzeigen
   - Status: 🔄 Offen
 
 ---
@@ -93,21 +105,33 @@
 
 **Features:**
 
-- [ ] **F4.1:** Unit & Integrationstests
-  - Anforderung: Kritische Logik getestet, grüne CI/CD
+- [ ] **F09:** Status-Abfrage
+  - Wiki: [F09-Status-Abfrage](F09-Status-Abfrage)
+  - Anforderung: Dashboard kann Status vom ESP abfragen
   - Status: 🔄 Offen
 
-- [ ] **F4.2:** Stabilitäts-Tests
-  - Anforderung: Mehrere Tage ohne kritische Fehler
+- [ ] **F10:** Remote-Überwachung
+  - Wiki: [F10-Remote-Überwachung](F10-Remote-Überwachung)
+  - Anforderung: Web-Dashboard mit Echtzeit-Status
   - Status: 🔄 Offen
 
-- [ ] **F4.3:** Projektbericht & Dokumentation
+- [ ] **F11:** Protokollierung / Audit-Trail
+  - Wiki: [F11-Protokollierung](F11-Protokollierung)
+  - Anforderung: Alle Zugriffe werden protokolliert
+  - Status: 🔄 Offen
+
+- [ ] **Tests & Validierung**
+  - Unit & Integrationstests für kritische Logik
+  - Stabilitäts-Tests (mehrere Tage ohne kritische Fehler)
+  - Status: 🔄 Offen
+
+- [ ] **Projektbericht & Dokumentation**
   - Anforderung: Technische Doku, Lessons Learned, Benutzerhandbuch
   - Wiki: [Projektbericht.md](Projektbericht.md)
   - Status: 🔄 Offen
 
-- [ ] **F4.4:** Live-Demo & Abnahme
-  - Anforderung: Feature-Demo für Dozierenden, Abnahme durchlaufen
+- [ ] **Live-Demo & Abnahme**
+  - Feature-Demo für Dozierenden, Abnahme durchlaufen
   - Status: 🔄 Offen
 
 ---

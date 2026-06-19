@@ -92,3 +92,11 @@ Dieses Dokument definiert klar die Grenzen des Semesterprojekts "Smarte Schlüss
 - [ ] Live-Demo funktioniert zuverlässig
 - [ ] Projektbericht enthält Lessons Learned
 
+---
+
+## Verweise
+
+- **Detaillierte Features**: [Features](Features) (F01-F11)
+- **Projektplan & Meilensteine**: [Plan.md](Plan.md)
+- **Technische Architektur**: [Komponenten.md](Komponenten.md), [Software.md](Software.md)
+- **Anforderungen**: [REQ-Template.md](REQ-Template.md)
