@@ -13,7 +13,7 @@
 | **Team** | Michael Wiebe|
 | **Start** | SoSe 2026 |
 | **Abgabe** | [Semesterende] |
-| **Status** | ⏳ M2 (Finalisierung) – Software fertiggestellt, Hardware montiert, Tests & Gehäuse-Integration |
+| **Status** | ⏳ **M4 (Fast fertig)** – M1-M3 abgeschlossen, M4 läuft noch (Tests, Dokumentation, Demo) |
 
 ---
 
@@ -41,9 +41,7 @@
 
 ---
 
-### **M2: Hardware-Prototyp & Basis-Software** ✅ Abgeschlossen → M2+ Finalisierung ⏳
-
-**Ziel:** Prototyp fertiggestellt, Software implementiert, Hardware montiert. Nun: Tests durchführen, 3D-Gehäuse-Integration, finale Validierung.
+### **M2: Hardware-Prototyp & Basis-Software** ✅ Abgeschlossen
 
 **Ziel:** Erste funktionierende Schlüsselbox mit Schlüsselerkennung und Warnung.
 
@@ -71,7 +69,7 @@
 
 ---
 
-### **M3: Personalisierung & Informationen** ⏸️ Geplant
+### **M3: Personalisierung & Informationen** ✅ Abgeschlossen
 
 **Ziel:** Mehrnutzer-Unterstützung, Tagesinformationen anzeigen.
 
@@ -99,9 +97,9 @@
 
 ---
 
-### **M4: Tests, Validierung & Dokumentation** ⏸️ Geplant
+### **M4: Tests, Validierung & Dokumentation** ⏳ Fast fertig
 
-**Ziel:** Stabilität, Dokumentation, Live-Demo vorbereitet.
+**Ziel:** Stabilität, Dokumentation, Live-Demo vorbereitet. In finaler Phase - letzte Tests, Dokumentation abschließen, Demo vorbereiten.
 
 **Features:**
 

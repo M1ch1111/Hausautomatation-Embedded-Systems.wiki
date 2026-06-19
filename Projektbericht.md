@@ -94,7 +94,9 @@ Siehe detaillierte Dokumentation: [Architektur-Entscheidungen](Architektur-Entsc
 - Architektur entschieden
 - Wiki aufgebaut
 
-**M2 – Hardware-Prototyp & Basis-Software** ✅ Abgeschlossen → Finalisierungsphase ⏳
+**M2 – Hardware-Prototyp & Basis-Software** ✅ Abgeschlossen
+**M3 – Personalisierung & Informationen** ✅ Abgeschlossen
+**M4 – Tests, Validierung & Dokumentation** ⏳ Fast fertig
 - [ ] RFID-Integration testen
 - [ ] Reed-Sensor kalibrieren
 - [ ] LCD-Display ansteuern
@@ -178,6 +180,6 @@ Siehe detaillierte Dokumentation: [Architektur-Entscheidungen](Architektur-Entsc
 
 Die Smarte Schlüsselbox zeigt, wie ein alltäglicher Gegenstand (Schlüssel) zum Smart-Home-Touchpoint für Personalisierung, Information und Sicherheit wird. Das Projekt kombiniert IoT-Hardware (ESP32, Sensoren) mit Web-Technologie und MQTT-Kommunikation – ein praxisnahes Beispiel für moderne eingebettete Systeme.
 
-**Status:** ⏳ M2 (Finalisierung) – Software fertiggestellt, Hardware montiert, Tests & Gehäuse-Integration  
+**Status:** ⏳ **M4 (Fast fertig)** – Projekt beinahe abgeschlossen, letzte Validierung läuft  
 **Abgabe:** [Semesterende 2026]  
 **Dokumentation:** [Wiki](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki) | [Code](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems)

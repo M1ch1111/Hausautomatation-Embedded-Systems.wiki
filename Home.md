@@ -11,7 +11,7 @@ Detailed: → [Projektvision.md](Projektvision.md)
 
 ## Status & Planung
 
-**Aktueller Stand:** ⏳ **M2 (Finalisierung)** – Software implementiert, Hardware zusammengebaut, Tests & 3D-Gehäuse-Integration laufen.
+**Aktueller Stand:** ⏳ **M4 (Fast fertig)** – M1-M3 abgeschlossen, letzte Tests & Dokumentation laufen, Demo vorbereitet.
 
 Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.md)**
 

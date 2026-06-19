@@ -46,4 +46,4 @@
 
 ---
 
-**Status:** ⏳ M2 (Finalisierung) – Software fertig, Hardware montiert, Tests laufen
+**Status:** ⏳ **M4 (Fast fertig)** – Alle Features fertig, Tests & Doku im Gange
