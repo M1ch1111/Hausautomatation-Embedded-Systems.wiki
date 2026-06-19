@@ -8,7 +8,7 @@
 
 ## Kontext
 
-Die Schlüsselbox muss zentral zugänglich sein (typisch Eingangsbereich). Home Assistant könnte überall stehen (in der Box oder in anderem Raum). Es gibt verschiedene Ansätze der räumlichen Verteilung.
+Die Schlüsselbox muss zentral zugänglich sein (typisch Eingangsbereich). Die Webanwendung mit MQTT-Broker könnte überall stehen (in der Box oder in anderem Raum). Es gibt verschiedene Ansätze der räumlichen Verteilung.
 
 ### Problem
 `[ Weitere Kontext-Details hier eintragen ]`

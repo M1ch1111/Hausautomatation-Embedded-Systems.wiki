@@ -20,47 +20,52 @@ Die Smarte Schlüsselbox ist **räumlich verteilt** und kommuniziert über **MQT
   - Stromversorgung über Netzteil am ESP
 
 - **In anderem Raum**:
-  - **Raspberry Pi** → Zentrale Intelligenz & Home Assistant
+  - **Raspberry Pi** → Zentrale Intelligenz mit Webanwendung & MQTT-Broker
   - Separate Stromversorgung (USB-C Netzteil)
+  - **Browser** → Zugriff auf Webanwendung von überall
 
 ### Ablauf (mit MQTT-Kommunikation):
 1. **Sensor-Erfassung**: RFID-Lesegerät und Reed-Sensor werden vom ESP **alle paar Sekunden** abgefragt
 2. **Daten-Versand**: ESP sendet Sensor-Daten über **WiFi/MQTT** an Raspberry Pi:
-   - Topic: z.B. `home/schluesselbox/rfid` → neue RFID-ID
-   - Topic: z.B. `home/schluesselbox/reed` → Schlüssel da/nicht da
-3. **Zentrale Verarbeitung**: Raspberry Pi empfängt MQTT-Nachrichten und entscheidet:
-   - Welche Smart-Home-Einstellungen für diese Person?
-   - Sollte eine Warnung gezeigt werden?
+   - Topic: `schluesselbox/platz_X/erkannt` → erkannter Schlüssel (z.B. `Papa`)
+   - Topic: `schluesselbox/tuer` → Tür-Status (z.B. `offen`/`geschlossen`)
+   - Topic: `schluesselbox/status` → Box-Status (z.B. `normalbetrieb`)
+3. **Zentrale Verarbeitung**: Raspberry Pi empfängt MQTT-Nachrichten in der Webanwendung und entscheidet:
    - Welche Informationen sollen angezeigt werden?
+   - Sollte eine Warnung gezeigt werden?
+   - Welche Smart-Home-Einstellungen passen zu dieser Person?
 4. **Feedback an Display**: Raspberry Pi sendet Antwort-Nachricht per MQTT:
-   - Topic: z.B. `home/schluesselbox/display` → Text & RGB-Farbe
-5. **Display-Ausgabe**: ESP empfängt die MQTT-Nachricht und zeigt sie auf dem LCD an
-6. **Smart-Home-Automatisierung**: Raspberry Pi steuert parallel über Home Assistant andere Geräte
+   - Topic: `schluesselbox/wetter` → Wetter für LCD (z.B. `Sonnig 24°C`)
+   - Topic: `schluesselbox/muell` → Müllplan für LCD (z.B. `Restmüll`)
+5. **Display-Ausgabe**: ESP empfängt die MQTT-Nachrichten und zeigt sie auf dem LCD an
+6. **Browser-Zugriff**: Benutzer kann die Webanwendung über Browser aufrufen und die Schlüsselbox überwachen/steuern
 
 ---
 
 ## Mikrocontroller / Single Board Computer
 
 ### Raspberry Pi 5 2GB RAM
-- **Funktion**: Zentrale Computing-Einheit, läuft Home Assistant und die Logik der smarten Schlüsselbox
+- **Funktion**: Zentrale Computing-Einheit, läuft Webanwendung und MQTT-Broker
 - **Spezifikation**: Broadcom BCM2712 Quad-Core ARM Cortex-A76, 2GB RAM, WiFi 802.11ac, Bluetooth 5.3, 40-Pin GPIO
-- **Begründung**: Ausreichend Performance für Home Assistant, GPIO-Pins für Sensoren/Display, etablierte Community
+- **Begründung**: Ausreichend Performance für Webanwendung, MQTT-Broker und GPIO-Pins, etablierte Community
 - **Preis (ca.)**: 68,90 €
 - **Status**: Ausgewählt
 
 **📌 Erklärung im Projekt:**
 Der Raspberry Pi ist das "Gehirn" der Schlüsselbox. Er sitzt in einem anderen Raum und tut folgendes:
-- Läuft **Home Assistant** → Zentrale Smart-Home-Automatisierungsplattform
+- Läuft **Webanwendung** → Zentrale Anwendungslogik und Benutzerinterface
+- Läuft **MQTT-Broker** → Zentrale Message-Vermittlung (z.B. mosquitto)
 - **Empfängt MQTT-Nachrichten** vom ESP über WiFi:
   - RFID-IDs (wer greift den Schlüssel?)
   - Reed-Sensor-Status (Schlüssel vorhanden ja/nein?)
-- **Trifft Entscheidungen**: Anhand der erkannten Person und des Schlüssel-Status:
-  - Welche Smart-Home-Einstellungen passen?
-  - Sollte eine Warnung gesendet werden?
+- **Verarbeitet Daten**: Anhand der erkannten Person und des Schlüssel-Status:
   - Welche Informationen sollen angezeigt werden?
+  - Sollte eine Warnung gesendet werden?
+  - Welche Smart-Home-Einstellungen passen?
 - **Sendet Befehle per MQTT** an den ESP:
   - Display-Text und Farbe (z.B. "⚠️ Schlüssel vergessen!" in Rot)
-  - Aktionen für das Smart Home (Heizung, Licht, etc.)
+  - Aktionen für Smart-Home-Geräte
+- **Hostet Webanwendung**: Browser können über HTTP/HTTPS zugreifen
 - **Speichert Daten**: Protokolliert alle Zugriffe für Auswertung und Debugging
 - **Separate Stromversorgung**: Läuft auf eigenem USB-C Netzteil in anderem Raum
 
@@ -81,7 +86,7 @@ Das RFID-Lesegerät ist die "Erkennungs-Augen" der Schlüsselbox. Es:
 - **Erkennt Schlüssel automatisch**: Jeder Schlüssel hat ein RFID-Tag mit eindeutiger ID
 - **Identifiziert den Nutzer**: Die RFID-ID verrät dem System, wer gerade den Schlüssel nimmt (Michael, Partner, etc.)
 - **SPI-Kommunikation**: Läuft über **verlötete Jumper auf Lochrasterplatine** direkt zum ESP (schnell und zuverlässig)
-- **Daten an ESP**: Der ESP sammelt die RFID-IDs und sendet sie per **MQTT an Raspberry Pi** (Topic: `home/schluesselbox/rfid`)
+- **Daten an ESP**: Der ESP sammelt die Schlüssel-Namen und sendet sie per **MQTT an Raspberry Pi** (Topics: `schluesselbox/platz_1/erkannt`, `schluesselbox/platz_2/erkannt`, etc. mit Werten wie `Papa`, `Mama`, etc.)
 - **Ermöglicht Personalisierung**: Unterschiedliche Nutzer → unterschiedliche Smart-Home-Einstellungen & Informationen
 
 ### Reed-Sensor (Magnetschalter)
@@ -95,8 +100,8 @@ Das RFID-Lesegerät ist die "Erkennungs-Augen" der Schlüsselbox. Es:
 Der Reed-Sensor ist die "Sicherheits-Funktion" gegen Schlüsselvergessen. Funktionsweise:
 - **Mechanischer Kontakt**: Magnet am Schlüsselbund → Kontakt schließt sich, wenn Schlüssel in der Box liegt
 - **Regelmäßige Abfrage**: Der ESP fragt den Reed-Sensor **alle paar Sekunden** ab
-- **Status-Überprüfung**: Raspberry Pi erfährt per MQTT (Topic: `home/schluesselbox/reed`), ob Schlüssel da sind oder nicht
-- **Warnung vor Vergessen**: Wenn Nutzer das Haus verlassen will (erkannt durch RFID) aber Schlüssel noch in Box sind → rote Warnung auf Display
+- **Status-Überprüfung**: Raspberry Pi erfährt per MQTT (Topic: `schluesselbox/tuer`, Werte: `offen` oder `geschlossen`), ob Tür offen ist oder nicht
+- **Warnung vor Vergessen**: Wenn Nutzer das Haus verlassen will (erkannt durch RFID) aber Tür noch offen ist → rote Warnung auf Display
 - **Redundanz**: Falls RFID ausfällt, liefert Reed-Sensor trotzdem verlässliche Basis-Information
 - **Einfach und robust**: Mechanischer Kontakt, keine Elektronik → funktioniert immer, auch bei Stromausfällen
 
@@ -114,7 +119,9 @@ Der Reed-Sensor ist die "Sicherheits-Funktion" gegen Schlüsselvergessen. Funkti
 **📌 Erklärung im Projekt:**
 Das LCD-Display ist die "Informations-Schnittstelle" zwischen Schlüsselbox und Nutzer. Es:
 - **Hängt am ESP32**: Nicht direkt am Raspberry Pi, sondern über Lochrasterplatine mit dem ESP verlötet
-- **Empfängt Daten per MQTT**: Der ESP abonniert das MQTT-Topic `home/schluesselbox/display` vom Raspberry Pi
+- **Empfängt Daten per MQTT**: Der ESP abonniert MQTT-Topics vom Raspberry Pi:
+  - `schluesselbox/wetter` (z.B. "Sonnig 24°C")
+  - `schluesselbox/muell` (z.B. "Restmüll", "Papiertonne")
 - **Zeigt Tagesinformationen**: Wetter, Müllabfuhr heute, Termine, personalisierte Meldungen (je nach erkanntem Nutzer)
 - **Warnt vor Schlüsselvergessen**: Rotes Backlight + Textmeldung, wenn Nutzer ohne Schlüssel gehen will
 - **Visuelles Feedback durch Farben**:
@@ -142,10 +149,13 @@ Der ESP32 ist die **zentrale Kommunikationsschnittstelle** zwischen Sensoren und
   - Sammelt die Sensor-Daten
   - Sendet sie per **WiFi/MQTT zum Raspberry Pi** (in anderem Raum)
 - **MQTT-Publisher**: Veröffentlicht Daten auf Topics:
-  - `home/schluesselbox/rfid` → neue RFID-ID erkannt
-  - `home/schluesselbox/reed` → Schlüssel da/nicht da
-- **MQTT-Subscriber**: Abonniert Topic für Display-Befehle:
-  - `home/schluesselbox/display` → erhält Text & Farbe vom Raspberry Pi
+  - `schluesselbox/platz_1/erkannt` bis `schluesselbox/platz_5/erkannt` → erkannter Schlüssel (z.B. "Papa", "Mama")
+  - `schluesselbox/tuer` → Tür offen/geschlossen (z.B. "offen", "geschlossen")
+  - `schluesselbox/status` → Status der Box (z.B. "normalbetrieb", "alarm")
+- **MQTT-Subscriber**: Abonniert Topics für Display und Status:
+  - `schluesselbox/wetter` → erhält Wetter-Info für LCD (z.B. "Sonnig 24°C")
+  - `schluesselbox/muell` → erhält Müllplan für LCD (z.B. "Restmüll", "Papiertonne")
+  - `schluesselbox/anfrage` → Status-Abfrage (triggert Senden aller Zustände)
 - **Stromversorgung für Box**: Der ESP hat ein separates Netzteil und versorgt alle Komponenten in der Box mit Strom (RFID, Reed-Sensor, Display, Kabel)
 - **Lochrasterplatine**: Alle Sensoren und das Display sind verlötet auf einer Lochrasterplatine, die mit dem ESP verbunden ist
 

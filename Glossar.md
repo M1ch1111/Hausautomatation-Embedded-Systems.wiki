@@ -25,8 +25,11 @@ Hochgeschwindigkeits-Kommunikationsprotokoll für synchrone Datenübertragung. V
 ### Smart Home
 Vernetztes Wohnungssystem, das Geräte automatisiert steuert (Heizung, Beleuchtung, Sicherheit, etc.). Hier: Personalisierung basierend auf erkanntem Nutzer.
 
-### Home Assistant
-Open-Source Smart-Home-Automatisierungsplattform zur Zentalisierung und Steuerung aller Smart-Home-Geräte.
+### Webanwendung
+Benutzerdefinierbares Softwaresystem, das im Browser ausgeführt wird und die Schlüsselbox überwacht/steuert. Läuft auf dem Raspberry Pi.
+
+### MQTT
+Message Queuing Telemetry Transport - Leichtgewichtiges IoT-Protokoll für asynchrone Kommunikation zwischen Geräten (z.B. ESP32 und Raspberry Pi).
 
 ## Projekt-Spezifisch
 

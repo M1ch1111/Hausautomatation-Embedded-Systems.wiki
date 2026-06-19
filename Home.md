@@ -25,7 +25,7 @@ Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.m
 
 ### 🔧 Technik & Komponenten
 - [Komponenten](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Komponenten) – Hardware Overview & Funktionen
-- [Software](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Software) – Technologie-Stack, MQTT, Home Assistant, Firmware
+- [Software](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Software) – Technologie-Stack, MQTT, Webanwendung, Firmware
 - [Architektur-Entscheidungen](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Architektur-Entscheidungen) – ADRs mit Begründungen & Trade-offs
 - [Glossar](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Glossar) – Fachbegriffe & Definitionen
 

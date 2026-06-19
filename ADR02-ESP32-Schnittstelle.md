@@ -8,7 +8,7 @@
 
 ## Kontext
 
-Sensoren sitzen in der Schlüsselbox in einem Raum. Der Raspberry Pi mit Home Assistant sitzt in einem anderen Raum. Es gibt verschiedene Wege, die Sensoren ans System anzubinden.
+Sensoren sitzen in der Schlüsselbox in einem Raum. Der Raspberry Pi mit Webanwendung und MQTT-Broker sitzt in einem anderen Raum. Es gibt verschiedene Wege, die Sensoren ans System anzubinden.
 
 ### Problem
 `[ Weitere Kontext-Details hier eintragen ]`

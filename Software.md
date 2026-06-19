@@ -4,27 +4,33 @@
 
 ---
 
-## 🏠 Home Assistant
+## 🏠 Webanwendung
 
-**Plattform für Smart-Home-Automatisierung**
+**Zentrale Anwendung für Schlüsselbox-Verwaltung**
 
 - **Lauf-Ort**: Raspberry Pi (in anderem Raum)
+- **Zugriff**: Browser (HTTP/HTTPS)
+
 - **Hauptaufgaben**:
-  - Zentrale Hub für Smart-Home-Geräte (Heizung, Licht, Rollläden, etc.)
-  - MQTT-Broker und Message-Handler
-  - Verarbeitung von Sensordaten aus der Schlüsselbox
-  - Automation basierend auf erkanntem Nutzer
-  - Speicherung und Protokollierung von Ereignissen
+  - MQTT-Kommunikation mit ESP32 (Sensor-Daten empfangen)
+  - Verarbeitung von Sensor-Daten (RFID, Reed-Sensor)
+  - Benutzerinterface für Browser
+  - Benachrichtigungen und Warnungen
+  - Datenspeicherung und Logging
+  - Integration mit Smart-Home-Geräten (optional)
   
-- **Was Home Assistant tut**:
+- **Was die Webanwendung tut**:
   - Empfängt MQTT-Nachrichten vom ESP (RFID-ID, Reed-Sensor-Status)
   - Identifiziert den Nutzer anhand der RFID-ID
-  - Entscheidet: Welche Einstellungen passen zu dieser Person?
-  - Sendet Befehle an Smart-Home-Geräte (z.B. "Heizung auf 21°C für Michael")
-  - Sendet Display-Inhalte per MQTT an ESP (Wetter, Müllabfuhr, Warnungen)
-  - Protokolliert alle Zugriffe und Fehler
+  - Verarbeitet Logik: Welche Informationen sollen angezeigt werden?
+  - Sendet Befehle per MQTT an ESP für Display (Text, Farbe)
+  - Zeigt aktuelle Daten im Browser-Interface
+  - Speichert Zugriffsprotokolle und Ereignisse
+  - Optional: Steuert verbundene Smart-Home-Geräte
   
-- **Konfiguration**: YAML-basiert, einfach zu erweitern
+- **Frontend**: HTML/CSS/JavaScript oder Framework (React, Vue, etc.)
+- **Backend**: Python Flask, Node.js, oder ähnlich
+- **Konfiguration**: YAML/JSON oder Web-Konfigurationsseite
 
 ---
 
@@ -37,29 +43,44 @@
   - Ideal für verteilte Sensoren und Aktuatoren
   - Zuverlässige asynchrone Kommunikation
   
-- **Broker**: Home Assistant hat einen eingebauten MQTT-Broker (oder `mosquitto`)
+- **Broker**: Läuft auf dem Raspberry Pi (z.B. `mosquitto` oder eingebaut in Webanwendung)
 
 - **Topics in unserem System**:
-  - `home/schluesselbox/rfid` → RFID-ID vom ESP
-    - Payload: z.B. `"1A2B3C4D5E6F"` (eindeutige Schlüssel-ID)
-  - `home/schluesselbox/reed` → Schlüssel-Status vom ESP
-    - Payload: z.B. `"present"` oder `"missing"`
-  - `home/schluesselbox/display` → Display-Befehle vom Raspberry Pi an ESP
-    - Payload: z.B. `{"text": "⚠️ Schlüssel vergessen!", "color": "red"}`
+
+#### 📤 Vom ESP32 gesendet (Dashboard/Webanwendung hört zu):
+
+| Topic | Beschreibung | Beispiel-Wert |
+|---|---|---|
+| `schluesselbox/status` | Status der Box | `normalbetrieb`, `alarm`, `stummgeschaltet_button` |
+| `schluesselbox/tuer` | Tür offen/geschlossen (Reed-Sensor) | `offen`, `geschlossen` |
+| `schluesselbox/platz_1/erkannt` ... `platz_5/erkannt` | Schlüssel erkannt (RFID) | `Papa`, `Mama`, `Kind1`, etc. |
+| `schluesselbox/platz_1/entfernt` ... `platz_5/entfernt` | Schlüssel entfernt | (leere Payload) |
+
+#### 📥 Vom Dashboard/Webanwendung gesendet (ESP32 hört zu):
+
+| Topic | Beschreibung | Beispiel-Wert | Zweck |
+|---|---|---|---|
+| `schluesselbox/anfrage` | Status-Abfrage | `status_bitte` | Triggert sofortiges Senden aller Zustände vom ESP |
+| `schluesselbox/wetter` | Wetter für LCD-Display | `Sonnig 24°C` | Anzeige auf LCD1602 |
+| `schluesselbox/muell` | Müllabfuhr für LCD-Display | `Restmüll`, `Papiertonne` | Anzeige auf LCD1602 |
 
 - **Datenfluss**:
   ```
-  ESP32 (Publisher)
-    ↓
-  MQTT Topics (home/schluesselbox/*)
-    ↓
-  Raspberry Pi (Subscriber)
+  ESP32 (Publisher auf: status, tuer, platz_*/erkannt, platz_*/entfernt)
+    ↓ WiFi/MQTT
+  MQTT Broker auf Raspberry Pi
+    ↓ 
+  Webanwendung (Subscriber)
   
-  Raspberry Pi (Publisher)
+  Webanwendung (Publisher auf: anfrage, wetter, muell)
+    ↓ WiFi/MQTT
+  MQTT Broker auf Raspberry Pi
     ↓
-  MQTT Topics (home/schluesselbox/display)
-    ↓
-  ESP32 (Subscriber)
+  ESP32 (Subscriber, zeigt wetter/muell auf Display an)
+  
+  Webanwendung
+    ↓ HTTP/WebSocket
+  Browser User Interface
   ```
 
 ---
@@ -88,18 +109,31 @@
 
 ---
 
-## 🐧 Raspberry Pi OS & Python
+## 🐧 Raspberry Pi OS & Webanwendungs-Stack
 
-**Betriebssystem und Scripting**
+**Betriebssystem und Webanwendung**
 
 - **OS**: Raspberry Pi OS (Debian-basiert)
-- **Home Assistant**: Läuft darauf als Service
+- **MQTT-Broker**: `mosquitto` oder ähnlich (läuft als Service)
+- **Webanwendung**: Läuft als Service/Container
 
-- **Optionale Python-Skripte**:
-  - Zusätzliche Verarbeitung von Sensor-Daten
-  - Datenbankzugriffe für Nutzer-Profile
-  - Integration externer APIs (Wetter, Müllabfuhr-Kalender)
-  - Logging und Monitoring
+- **Backend-Optionen**:
+  - Python (Flask, FastAPI)
+  - Node.js (Express, etc.)
+  - Andere Web-Frameworks
+  
+- **Frontend**:
+  - HTML/CSS/JavaScript
+  - Oder Framework (React, Vue, Angular, etc.)
+
+- **Datenbank** (optional):
+  - SQLite, PostgreSQL, oder ähnlich
+  - Für Speicherung von Zugriffsprotokollen und Benutzer-Profilen
+
+- **Integration mit MQTT**:
+  - MQTT-Client-Library für die gewählte Sprache
+  - Abonniert Topics vom ESP
+  - Veröffentlicht Topics für Display-Befehle
 
 ---
 
@@ -129,33 +163,45 @@
 │                  │ WiFi / MQTT                         │
 └──────────────────┼──────────────────────────────────────┘
                    │
-    ┌──────────────▼──────────────┐
-    │ MQTT Broker / Netzwerk      │
-    │ (WiFi, MQTT Topics)         │
-    └──────────────┬──────────────┘
+    ┌──────────────▼──────────────────┐
+    │ MQTT Broker (mosquitto)         │
+    │ + WiFi-Netzwerk                 │
+    │ (auf Raspberry Pi)              │
+    └──────────────┬──────────────────┘
                    │ WiFi / MQTT
                    ▼
 ┌─────────────────────────────────────────────────────────┐
 │ ANDERER RAUM                                            │
 │                                                          │
-│  ┌──────────────────────────────┐                      │
-│  │ Raspberry Pi                 │                      │
-│  │ + Home Assistant             │                      │
-│  │                              │                      │
-│  │ ├─ MQTT Subscriber           │                      │
-│  │ │  (liest: rfid, reed)       │                      │
-│  │ │                            │                      │
-│  │ ├─ Automation Engine         │                      │
-│  │ │  (Nutzer-Erkennung,       │                      │
-│  │ │   Entscheidungslogik)      │                      │
-│  │ │                            │                      │
-│  │ ├─ MQTT Publisher            │                      │
-│  │ │  (sendet: display)         │                      │
-│  │ │                            │                      │
-│  │ └─ Smart-Home Integration    │                      │
-│  │    (steuert andere Geräte)   │                      │
-│  └──────────────────────────────┘                      │
-│                                                          │
+│  ┌──────────────────────────────────┐                  │
+│  │ Raspberry Pi                     │                  │
+│  │ + Webanwendung                   │                  │
+│  │                                  │                  │
+│  │ ├─ MQTT Subscriber (Backend)     │                  │
+│  │ │  (liest: rfid, reed)           │                  │
+│  │ │                                │                  │
+│  │ ├─ Verarbeitungslogik            │                  │
+│  │ │  (Nutzer-Erkennung,           │                  │
+│  │ │   Entscheidungen)              │                  │
+│  │ │                                │                  │
+│  │ ├─ MQTT Publisher                │                  │
+│  │ │  (sendet: display)             │                  │
+│  │ │                                │                  │
+│  │ ├─ HTTP/WebSocket Server         │                  │
+│  │ │  (Frontend für Browser)        │                  │
+│  │ │                                │                  │
+│  │ └─ Datenbank (optional)          │                  │
+│  │    (Protokolle, Profile)         │                  │
+│  └──────────────┬───────────────────┘                  │
+│                 │                                       │
+│            HTTP │                                       │
+│                 ▼                                       │
+│         ┌──────────────────┐                           │
+│         │  Browser         │                           │
+│         │  Web-Interface   │                           │
+│         │  (für User)      │                           │
+│         └──────────────────┘                           │
+│                                                         │
 └─────────────────────────────────────────────────────────┘
 ```
 
@@ -177,10 +223,10 @@
 
 | Technologie | Warum? |
 |---|---|
-| **Home Assistant** | Etablierte IoT-Platform, einfach erweiterbar, große Community |
+| **Webanwendung** | Flexible, benutzerdefinierte Lösung statt bestehende Plattform |
 | **MQTT** | Zuverlässig, energie-effizient für IoT, dezentrales Design |
 | **ESP32** | WiFi/Bluetooth, GPIO-Pins, Arduino-kompatibel, günstig |
-| **Raspberry Pi** | Leistung für Home Assistant, viele GPIO-Pins, etabliert |
+| **Raspberry Pi** | Leistung für Webanwendung, MQTT-Broker, viele GPIO-Pins |
 | **I2C für Display** | Nur 2 Drähte nötig, einfach zu implementieren |
 | **SPI für RFID** | Schneller als I2C, ideal für Sensor-Erfassung |
 
