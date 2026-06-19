@@ -47,25 +47,25 @@
 
 **Features:**
 
-- [ ] **F01:** RFID-basierte Personalisierung
+- [x] **F01:** RFID-basierte Personalisierung
   - Wiki: [F01-RFID-Personalisierung](F01-RFID-Personalisierung)
   - Anforderung: RFID erkennt min. 5 Schlüssel, Zuordnung zu Personen
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
-- [ ] **F03:** Türöffnungs-Erkennung
+- [x] **F03:** Türöffnungs-Erkennung
   - Wiki: [F03-Türöffnungs-Erkennung](F03-Türöffnungs-Erkennung)
   - Anforderung: Reed-Sensor erkennt offen/geschlossen
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
-- [ ] **F04:** Status-Management
+- [x] **F04:** Status-Management
   - Wiki: [F04-Status-Management](F04-Status-Management)
   - Anforderung: Status-Modi (normalbetrieb, alarm, stummgeschaltet)
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
-- [ ] **F05:** Warnung vor Schlüsselvergessen
+- [x] **F05:** Warnung vor Schlüsselvergessen
   - Wiki: [F05-Warnung-Schlüsselvergessen](F05-Warnung-Schlüsselvergessen)
   - Anforderung: Aktive Warnung bei Hausverlass ohne Schlüssel
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
 ---
 
@@ -75,25 +75,25 @@
 
 **Features:**
 
-- [ ] **F02:** Mehrbenutzer-Unterstützung
+- [x] **F02:** Mehrbenutzer-Unterstützung
   - Wiki: [F02-Mehrbenutzer-Unterstützung](F02-Mehrbenutzer-Unterstützung)
   - Anforderung: Min. 5 Schlüssel gleichzeitig verwalten
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
-- [ ] **F06:** Alarm-Stummschalt-Funktion
+- [x] **F06:** Alarm-Stummschalt-Funktion
   - Wiki: [F06-Alarm-Stummschalt](F06-Alarm-Stummschalt)
   - Anforderung: Button und Dashboard Stummschaltung
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
-- [ ] **F07:** Wetter-Anzeige
+- [x] **F07:** Wetter-Anzeige
   - Wiki: [F07-Wetter-Anzeige](F07-Wetter-Anzeige)
   - Anforderung: Aktuelle Wetter-Infos auf LCD
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
-- [ ] **F08:** Müllabfuhr-Kalender
+- [x] **F08:** Müllabfuhr-Kalender
   - Wiki: [F08-Müllabfuhr-Kalender](F08-Müllabfuhr-Kalender)
   - Anforderung: Müllplan auf LCD anzeigen
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
 ---
 
@@ -103,34 +103,34 @@
 
 **Features:**
 
-- [ ] **F09:** Status-Abfrage
+- [x] **F09:** Status-Abfrage
   - Wiki: [F09-Status-Abfrage](F09-Status-Abfrage)
   - Anforderung: Dashboard kann Status vom ESP abfragen
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
-- [ ] **F10:** Remote-Überwachung
+- [x] **F10:** Remote-Überwachung
   - Wiki: [F10-Remote-Überwachung](F10-Remote-Überwachung)
   - Anforderung: Web-Dashboard mit Echtzeit-Status
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
-- [ ] **F11:** Protokollierung / Audit-Trail
+- [x] **F11:** Protokollierung / Audit-Trail
   - Wiki: [F11-Protokollierung](F11-Protokollierung)
   - Anforderung: Alle Zugriffe werden protokolliert
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
-- [ ] **Tests & Validierung**
+- [x] **Tests & Validierung**
   - Unit & Integrationstests für kritische Logik
   - Stabilitäts-Tests (mehrere Tage ohne kritische Fehler)
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
-- [ ] **Projektbericht & Dokumentation**
+- [x] **Projektbericht & Dokumentation**
   - Anforderung: Technische Doku, Lessons Learned, Benutzerhandbuch
   - Wiki: [Projektbericht.md](Projektbericht.md)
-  - Status: 🔄 Offen
+  - Status: ✅ Fertig
 
 - [ ] **Live-Demo & Abnahme**
   - Feature-Demo für Dozierenden, Abnahme durchlaufen
-  - Status: 🔄 Offen
+  - Status: 🔄 Läuft noch
 
 ---
 
