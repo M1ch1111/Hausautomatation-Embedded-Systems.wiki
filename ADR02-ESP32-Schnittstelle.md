@@ -2,62 +2,57 @@
 
 **Status:** ✅ **Akzeptiert**  
 **Bezug:** Hardware-Architektur, räumliche Verteilung  
-**Datum der Entscheidung:** `[ Hier eintragen ]`
+**Datum der Entscheidung:** Juni 2026
 
 ---
 
 ## Kontext
 
-Sensoren sitzen in der Schlüsselbox in einem Raum. Der Raspberry Pi mit Webanwendung und MQTT-Broker sitzt in einem anderen Raum. Es gibt verschiedene Wege, die Sensoren ans System anzubinden.
+Die Sensoren (RFID, Reed-Kontakt, Display) sitzen in der Schlüsselbox. Der Raspberry Pi, der die Webanwendung hostet, befindet sich in einem anderen Raum. Es gibt verschiedene Wege, die Sensoren an das Gesamtsystem anzubinden.
 
 ### Problem
-`[ Weitere Kontext-Details hier eintragen ]`
+Es ist unpraktisch, viele physische Kabel (für SPI, I2C, GPIO) quer durch die Wohnung von der Schlüsselbox zum Raspberry Pi zu verlegen. Zudem soll das System modular aufgebaut sein.
 
 ---
 
 ## Entscheidung
 
-`[ ESP32 als Vermittler oder direkt am Pi? Explizit beschreiben. ]`
+Ein **ESP32 NodeMCU Development Board** wird direkt in der Schlüsselbox verbaut und dient als lokale Kommunikationsschnittstelle. Alle Sensoren werden mit dem ESP32 verbunden, welcher die Rohdaten sammelt und per WiFi (über MQTT) an den Raspberry Pi sendet.
 
 ---
 
 ## Begründung
 
-- `[ Grund 1 - warum diese Lösung? ]`
-- `[ Grund 2 ]`
-- `[ Grund 3 ]`
+- **Räumliche Entkopplung:** Keine langen, fehleranfälligen Kabel für Sensoren durch die Wohnung nötig. Nur ein Stromkabel für die Box reicht aus.
+- **Microcontroller-Stärken:** Der ESP32 ist ideal für harte Echtzeit-Abfragen (wie SPI für RFID) und verfügt über ausreichend GPIO-Pins.
+- **Hardware-Kosten:** Der ESP32 ist extrem kostengünstig und bietet out-of-the-box WiFi-Integration.
 
 ---
 
 ## Alternativen (überlegt, aber verworfen)
 
 ### Alternative 1: Direkt GPIO-Kabel vom Pi zur Box
-`[ Warum nicht? ]`
+Lange Kabel für Bus-Systeme wie I2C oder SPI sind extrem störanfällig und haben strikte Längenbeschränkungen (meist nur wenige Zentimeter bis Meter). Dies würde nicht funktionieren, da der Pi in einem anderen Raum steht.
 
-### Alternative 2: Nur Raspberry Pi ohne ESP
-`[ Warum nicht? ]`
-
-### Alternative 3: `[ Weitere Option ]`
-`[ Warum nicht? ]`
+### Alternative 2: Nur Raspberry Pi (komplett in die Box bauen)
+Der Raspberry Pi könnte theoretisch in die Schlüsselbox eingebaut werden. Das macht die Box aber unnötig groß, führt zu Wärmeproblemen und erschwert die Wartbarkeit.
 
 ---
 
 ## Trade-offs
 
 ### ✅ Positiv
-- `[ Flexibilität ]`
-- `[ Wartbarkeit ]`
-- `[ Erweiterbarkeit ]`
+- Hohe Flexibilität bei der Aufstellung der Schlüsselbox
+- Modulare Hardware-Architektur (könnte künftig um weitere Boxen oder Sensoren in anderen Räumen erweitert werden)
+- Zuverlässiges Hardware-Polling (ESP32 ist nicht durch ein Betriebssystem blockiert)
 
 ### ⚠️ Negativ / Risiko
-- `[ Zusätzliche Komponente ]`
-- `[ Komplexere Kommunikation ]`
-- `[ Weitere Risiken ]`
+- Zusätzlicher Code nötig (Firmware für den ESP32 in C++)
+- Kommunikation über WiFi fügt eine potenzielle Fehlerquelle hinzu
 
 ### 📝 Folgearbeit
-- `[ Firmware für ESP ]`
-- `[ MQTT-Konfiguration ]`
-- `[ Weitere Aufgaben ]`
+- ESP32-Firmware entwickeln und auf Robustheit (WLAN Reconnect) prüfen
+- MQTT-Topics definieren und dokumentieren
 
 ---
 
@@ -68,4 +63,4 @@ Sensoren sitzen in der Schlüsselbox in einem Raum. Der Raspberry Pi mit Webanwe
 
 ---
 
-**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen)
+**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen.md)
