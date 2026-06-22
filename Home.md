@@ -35,7 +35,7 @@ Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.m
 
 ### 🎯 Features
 - [Feature-Template](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki/Feature-Template) – Template für neue Features
-- [Features Übersicht](Features) – Detaillierte Feature-Spezifikationen (F01-F11)
+- [Features Übersicht](Features.md) – Detaillierte Feature-Spezifikationen (F01-F11)
 
 ### 🔗 Externe Links
 - [Repository](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems)

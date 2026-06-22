@@ -213,9 +213,9 @@
 - **MQTT ohne Authentication** (lokal im Heimnetz - optional mit Passwort erweiterbar)
 - **Fehlerbehandlung**: 
   - ESP versucht automatisch WiFi-Verbindung zu reestablishen
-  - Home Assistant protokolliert alle Fehler
+  - Webanwendung protokolliert alle Fehler
   - Fallback bei MQTT-Verbindungsverlust
-- **Daten-Speicherung**: Home Assistant speichert Logs mit allen Zugriffen
+- **Daten-Speicherung**: Webanwendung speichert Logs mit allen Zugriffen
 
 ---
 

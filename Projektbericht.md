@@ -42,7 +42,7 @@ Das Projekt soll eine **Smarte Schlüsselbox** entwickeln, die:
 Die Lösung besteht aus einer **räumlich verteilten, MQTT-basierten Architektur**:
 
 - **Box (ein Raum)**: ESP32 mit Sensoren (RFID, Reed-Sensor) + LCD-Display
-- **Zentrale (anderer Raum)**: Raspberry Pi 5 mit Webanwendung + MQTT-Broker
+- **Zentrale (anderer Raum)**: Raspberry Pi 3 B+ mit Webanwendung + MQTT-Broker
 - **Kommunikation**: WiFi/MQTT zwischen ESP32 und Raspberry Pi
 - **Interface**: Browser-basiertes Dashboard auf Raspberry Pi
 
@@ -53,7 +53,7 @@ Die Lösung besteht aus einer **räumlich verteilten, MQTT-basierten Architektur
 | RFID-Lesegerät (13,56 MHz) | Erkennung von bis zu 5 Schlüsseln |
 | Reed-Sensor | Erkennung, ob Box offen/geschlossen ist |
 | LCD1602 RGB Display | Anzeige von Wetter, Müll, Status und Warnungen |
-| Raspberry Pi 5 | Host für Webanwendung und MQTT-Broker |
+| Raspberry Pi 3 B+ | Host für Webanwendung und MQTT-Broker |
 
 ### MQTT-Topologie
 **ESP32 → Dashboard:**
@@ -102,15 +102,6 @@ Siehe detaillierte Dokumentation: [Architektur-Entscheidungen](Architektur-Entsc
 - [ ] LCD-Display ansteuern
 - [ ] Webanwendung Basis-Gerüst
 
-**M3 – Personalisierung & Informationen** ⏸️ Geplant
-- Mehrbenutzer-Logik
-- Wetter-API Integration
-- Müllabfuhr-Kalender
-
-**M4 – Tests & Dokumentation** ⏸️ Geplant
-- Unit & Integrationstests
-- Stabilitätstests
-- Finales Benutzerhandbuch
 
 ### Tech-Stack
 - **Backend**: Python (Flask/FastAPI) oder Node.js (Express)

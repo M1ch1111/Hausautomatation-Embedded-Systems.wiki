@@ -161,7 +161,7 @@ Der ESP32 ist die **zentrale Kommunikationsschnittstelle** zwischen Sensoren und
 
 ### Stromversorgung
 - **Funktion**: Spannungsversorgung für alle Komponenten
-- **Spezifikation**: Für Raspberry Pi 5 empfohlen: USB-C Netzteil 15W+, für Sensoren/Display: Spannungsregler
+- **Spezifikation**: Für Raspberry Pi 3 B+ empfohlen: Micro-USB Netzteil 12.5W+, für Sensoren/Display: Spannungsregler
 - **Begründung**: Stabiler Betrieb aller Komponenten erforderlich
 - **Preis (ca.)**: TBD
 - **Status**: Zu kaufen
@@ -248,7 +248,7 @@ Jumper-Kabel und Lochrasterplatine sind die "Nervenbahnen" des Systems in der Bo
 
 | Kategorie | Komponente | Status | Kosten (ca.) |
 |---|---|---|---|
-| Mikrocontroller | Raspberry Pi 5 2GB | Ausgewählt | 68,90 € |
+| Mikrocontroller | Raspberry Pi 3 B+ 1GB | Ausgewählt | 68,90 € |
 | Sensoren | RFID Lesegerät + Reed-Sensor | Ausgewählt | 15,80 € |
 | Display | LCD1602 RGB Modul | Ausgewählt | 13,90 € |
 | Konnektivität | ESP32 NodeMCU | Ausgewählt | 6,00 € |

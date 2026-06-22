@@ -36,7 +36,7 @@ Benutzer können die Schlüsselbox von überall über ein Web-Dashboard überwac
 ## 🔗 Verweise
 
 - **Technologie**: HTTP/HTTPS + WebSocket (optional) für Echtzeit-Updates
-- **Host**: Raspberry Pi 5 (Port 80 oder 8080)
+- **Host**: Raspberry Pi 3 B+ (Port 80 oder 8080)
 - **Backend**: Webanwendung (Flask, FastAPI, Express, etc.)
 - **Frontend**: HTML/CSS/JavaScript (oder Framework)
 - **Datenquelle**: MQTT-Broker auf Raspberry Pi
