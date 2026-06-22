@@ -19,6 +19,8 @@ Die Schlüsselbox hängt im Flur, es werden täglich Schlüssel hineingehängt u
 
 Alle Verbindungen zwischen den Komponenten und dem ESP32 werden **fest auf einer Lochrasterplatine verlötet**.
 
+![Kabelbaum der Lochrasterplatine](Bilder/kabelbaum.jpg)  
+
 ---
 
 ## Begründung

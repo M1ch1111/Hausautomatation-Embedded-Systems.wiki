@@ -76,6 +76,7 @@ Der Raspberry Pi ist das "Gehirn" der Schlüsselbox. Er sitzt in einem anderen R
 ## Sensoren & Eingabe
 
 ### RFID Lesegerät mit SPI Schnittstelle
+![RFID Lesegerät](Bilder/rfid.jpg)  
 - **Funktion**: Erkennung von RFID-Karten/Tags zum Identifizieren der Schlüssel und Nutzer
 - **Spezifikation**: Betriebsspannung 3,3V, Stromaufnahme 13-26mA, Frequenz 13,56 MHz, Leseabstand 0-60mm, SPI-Protokoll, Max. 10 Mbit/s, Betriebstemperatur -20~80°C, inkl. Karte & Dongle
 - **Begründung**: SPI-Schnittstelle kompatibel mit Raspberry Pi, sichere Methode zur Erkennung von Schlüsseln/Nutzern
@@ -229,6 +230,7 @@ Das Gehäuse ist das "physische Fundament" der Schlüsselbox:
 ## Sonstiges / Zubehör
 
 ### Diverse Jumper Kabel
+![Kabelbaum](Bilder/kabelbaum.jpg)  
 - **Funktion**: Verbindung aller elektronischen Komponenten
 - **Spezifikation**: Standard Jumper Wire Set mit verschiedenen Längen und Steckertypen
 - **Begründung**: Notwendig für prototypische Verdrahtung und Verbindung von Sensoren/Display
