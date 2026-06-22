@@ -45,6 +45,8 @@ Die Smarte Schlüsselbox ist **räumlich verteilt** und kommuniziert über **MQT
 ## Mikrocontroller / Single Board Computer
 
 ### Raspberry Pi 3 B+
+![Raspberry Pi 3 B+](bilder/Raspberry3.jpg)  
+*Quelle: [amazon.com](https://amazon.com)*
 - **Funktion**: Zentrale Computing-Einheit, läuft Webanwendung und MQTT-Broker
 - **Spezifikation**: Broadcom BCM2835 Quad-Core ARM Cortex-A53 1.4GHz, 1GB RAM, WiFi 802.11ac, Bluetooth 4.2, 40-Pin GPIO
 - **Begründung**: Ausreichend Performance für Webanwendung und MQTT-Broker, etablierte Community, kostengünstig
@@ -90,6 +92,8 @@ Das RFID-Lesegerät ist die "Erkennungs-Augen" der Schlüsselbox. Es:
 - **Ermöglicht Personalisierung**: Unterschiedliche Nutzer → unterschiedliche Smart-Home-Einstellungen & Informationen
 
 ### Reed-Sensor (Magnetschalter)
+![Reed-Sensor](bilder/Reed.jpg)  
+*Quelle: [reichelt.de](https://www.reichelt.de)*
 - **Funktion**: Erkennung, ob die Haustür gerade offen steht oder nicht
 - **Spezifikation**: Reed-Kontakt, Bereich 11-16mm, Schaltleistung 10W, Abmessungen 23x14,6x6mm, SPST-NO Konfiguration, 0,5A Umschaltstrom, IP68, max. 110V Schaltspannung
 - **Begründung**: Robust und wartungsarm, zuverlässig zur Überprüfung des Türstatus
@@ -110,6 +114,8 @@ Der Reed-Sensor ist die "Türstatus-Überwachung" der Schlüsselbox. Funktionswe
 ## Display & Ausgabe
 
 ### LCD1602 RGB Modul (16x2 LCD)
+![LCD1602 RGB Modul](bilder/LCD1602.jpg)  
+*Quelle: [welectron.com](https://www.welectron.com)*
 - **Funktion**: Anzeige von Tagesinformationen (Wetter, Müllabfuhr) und Nutzermeldungen
 - **Spezifikation**: 16x2 LCD Display, RGB Backlight, 3.3V/5V kompatibel, I2C-Schnittstelle, Farb-Hintergrund wählbar
 - **Begründung**: Kompakte Größe, I2C ermöglicht einfache Ansteuerung, RGB-Backlight für visuelles Feedback (z.B. Warnung in Rot)
@@ -131,6 +137,8 @@ Das LCD-Display ist die "Informations-Schnittstelle" zwischen Schlüsselbox und 
 ## Konnektivität
 
 ### ESP32 NodeMCU Development Board (USB-C)
+![ESP32 NodeMCU](bilder/NODEMCU-ESP32.jpg)  
+*Quelle: [reichelt.de](https://www.reichelt.de)*
 - **Funktion**: Zusätzliche Microcontroller-Unit für WiFi/Bluetooth, alternative oder komplementäre Steuerungseinheit
 - **Spezifikation**: 2.4 GHz WiFi, Bluetooth, USB-C, CH340 Chip, GPIO-Pins
 - **Begründung**: Ergänzung zum Raspberry Pi für dezentrale Verarbeitung oder als Redundanz, WiFi/Bluetooth für Konnektivität
