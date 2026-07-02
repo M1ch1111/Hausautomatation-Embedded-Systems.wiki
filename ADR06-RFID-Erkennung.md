@@ -62,9 +62,9 @@ NFC benötigt fast zwingend physischen Kontakt (oft < 1 cm). Das würde erforder
 
 ## Verweise
 
-- [Komponenten.md - Sensoren & Eingabe](Komponenten.md#-sensoren--eingabe)
-- [Projektbericht.md - Lösungsansatz](Projektbericht.md)
+- [Komponenten.md - Sensoren & Eingabe](Komponenten#-sensoren--eingabe)
+- [Projektbericht.md - Lösungsansatz](Projektbericht)
 
 ---
 
-**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen.md)
+**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen)

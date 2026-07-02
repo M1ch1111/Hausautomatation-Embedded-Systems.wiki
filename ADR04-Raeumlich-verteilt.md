@@ -58,9 +58,9 @@ Würde den lokalen Server einsparen, verursacht aber Abhängigkeiten von externe
 
 ## Verweise
 
-- [Komponenten.md - Funktionale Architektur](Komponenten.md#-funktionale-architektur--zusammenspiel)
-- [Komponenten.md - ESP32 Erklärung](Komponenten.md#esp32-nodemcu-development-board-usb-c)
+- [Komponenten.md - Funktionale Architektur](Komponenten#-funktionale-architektur--zusammenspiel)
+- [Komponenten.md - ESP32 Erklärung](Komponenten#esp32-nodemcu-development-board-usb-c)
 
 ---
 
-**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen.md)
+**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen)

@@ -60,9 +60,9 @@ Ein eigens designtes PCB wäre noch robuster und professioneller. Der Zeit- und 
 
 ## Verweise
 
-- [Komponenten.md - Jumper Kabel & Lochrasterplatine](Komponenten.md#diverse-jumper-kabel)
-- [Software.md - Datenfluss & Kommunikation](Software.md#-datenfluss--kommunikation)
+- [Komponenten.md - Jumper Kabel & Lochrasterplatine](Komponenten#diverse-jumper-kabel)
+- [Software.md - Datenfluss & Kommunikation](Software#-datenfluss--kommunikation)
 
 ---
 
-**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen.md)
+**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen)

@@ -58,9 +58,9 @@ Bluetooth ist für kurze Distanzen geeignet, aber anfällig für Abbrüche durch
 
 ## Verweise
 
-- [Komponenten.md - Software & Technologie-Stack](Komponenten.md)
-- [Software.md - MQTT Sektion](Software.md#-mqtt-message-queuing-telemetry-transport)
+- [Komponenten.md - Software & Technologie-Stack](Komponenten)
+- [Software.md - MQTT Sektion](Software#-mqtt-message-queuing-telemetry-transport)
 
 ---
 
-**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen.md)
+**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen)

@@ -19,6 +19,8 @@
   - [ADR02: ESP32 als Schnittstelle](ADR02-ESP32-Schnittstelle)
   - [ADR03: Lochrasterplatine](ADR03-Lochrasterplatine)
   - [ADR04: Räumlich verteilt](ADR04-Raeumlich-verteilt)
+  - [ADR05: Webanwendung vs. Home Assistant](ADR05-Webanwendung-vs-Home-Assistant)
+  - [ADR06: RFID-Erkennung](ADR06-RFID-Erkennung)
 
 ## Anforderungen & Features
 - [Features](Features)

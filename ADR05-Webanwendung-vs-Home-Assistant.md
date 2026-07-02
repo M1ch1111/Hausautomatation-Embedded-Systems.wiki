@@ -58,9 +58,9 @@ Verlagert die Logik in die Cloud. Dies widerspricht dem Konzept einer lokalen un
 
 ## Verweise
 
-- [Software.md - Webanwendung Sektion](Software.md#-webanwendung)
-- [Projektbericht.md - Lösungsansatz](Projektbericht.md)
+- [Software.md - Webanwendung Sektion](Software#-webanwendung)
+- [Projektbericht.md - Lösungsansatz](Projektbericht)
 
 ---
 
-**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen.md)
+**← zurück zu** [Architektur-Entscheidungen](Architektur-Entscheidungen)

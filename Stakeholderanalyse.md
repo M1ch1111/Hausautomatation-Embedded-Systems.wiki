@@ -7,7 +7,7 @@ Diese Analyse identifiziert und bewertet alle Stakeholder des Semesterprojekts "
 | Stakeholder | Interesse | Einfluss | Priorität | Strategie |
 |---|---|---|---|---|
 | Student / Entwickler | Hoch | Hoch | [KRITISCH] | Selbstmanagement, Lernziele, Zeitmanagement |
-| Betreuer/Dozenten | Hoch | Hoch | [KRITISCH] | Regelmäßige Updates, Anforderungen klar halten |
+| Betreuer/Dozenten | Mittel | Niedrig | [WICHTIG] | Bewertung am Projektende |
 | Endnutzer (Familie/Tests) | Mittel | Mittel | [WICHTIG] | Gelegentliche Tests, pragmatisches Feedback |
 | Smart-Home-Community | Niedrig | Niedrig | [OPTIONAL] | Optional: Lessons Learned teilen nach Abschluss |
 
@@ -20,10 +20,10 @@ Diese Analyse identifiziert und bewertet alle Stakeholder des Semesterprojekts "
 - **Kritisch**: Zeitmanagement und Scope-Management sind entscheidend!
 
 ### 2. Betreuer/Dozenten
-- **Rolle**: Überprüfung, Beratung, Bewertung
+- **Rolle**: Bewertung am Ende des Projekts
 - **Interessen**: Qualitätsstandards, Lernziele erreicht, nachvollziehbare Dokumentation
-- **Anforderungen**: Regelmäßige Updates, klare Projekt-Dokumentation (Wiki), erreichbare Meilensteine
-- **Best Practice**: Frühzeitig Anforderungen klären, nicht am Ende Überraschungen
+- **Anforderungen**: Klare Projekt-Dokumentation (Wiki)
+- **Best Practice**: Anforderungen klären für die Endbewertung
 
 ### 3. Endnutzer (Familie, interne Tests)
 - **Rolle**: Testobjekt und Feedback-Geber
