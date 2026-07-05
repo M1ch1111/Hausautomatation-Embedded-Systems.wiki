@@ -27,7 +27,7 @@
 
 - [x] **F1.1:** Systemarchitektur definiert
   - Komponenten-Übersicht: [Komponenten.md](Komponenten.md)
-  - Entscheidungen: [agent-workbench/decisions.md](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/blob/main/agent-workbench/projects/semesterprojekt/decisions.md)
+  - Entscheidungen: [Architektur-Entscheidungen (ADRs)](Architektur-Entscheidungen)
 
 - [x] **F1.2:** Anforderungen dokumentiert
   - In Scope: [Scope.md](Scope.md#in-scope)
