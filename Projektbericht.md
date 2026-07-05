@@ -164,10 +164,9 @@ Siehe detaillierte Dokumentation: [Architektur-Entscheidungen](Architektur-Entsc
 - **Wiki-first Dokumentation**: Das parallele Dokumentieren während der Entwicklung hat dafür gesorgt, dass die Dokumentation am Ende nicht als Last empfunden wurde
 
 ### Was könnte verbessert werden?
-- **Früheres Integrationstesting**: Die End-to-End-Integration (ESP32 → MQTT → Dashboard) hätte früher getestet werden sollen, um Schnittstellenprobleme eher zu erkennen
+- **Performance**: Die Performance (z.B. Ladezeiten oder Reaktionsgeschwindigkeit) könnte noch weiter optimiert werden.
 - **Konkretere Tech-Stack-Entscheidungen**: Einige technische Entscheidungen (z.B. Dashboard-Framework) wurden erst spät getroffen – frühere Festlegung hätte Nacharbeit gespart
 - **Feature-Tracking im Wiki**: Die Status-Updates im Wiki (Feature-Status, Akzeptanzkriterien) wurden nicht immer zeitnah aktualisiert, was zu Inkonsistenzen führte
-- **RFID-Reichweite bei Metallteilen**: Die Metallteile am Schlüsselbund beeinflussen die RFID-Lesereichweite stärker als erwartet – das Gehäusedesign musste angepasst werden
 
 ### Erkannte Muster & Best Practices
 - **ADRs frühzeitig schreiben**: Architecture Decision Records haben geholfen, Entscheidungen nachvollziehbar zu dokumentieren und bei der Präsentation zu begründen
