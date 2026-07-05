@@ -36,7 +36,6 @@
   - [F10: Remote-Überwachung](F10-Remote-Überwachung)
   - [F11: Protokollierung / Audit-Trail](F11-Protokollierung)
 - [Use Cases](Use-Cases)
-- [Anforderungen](REQ-Template)
 
 ## Dokumentation
 - [Projektbericht](Projektbericht)
