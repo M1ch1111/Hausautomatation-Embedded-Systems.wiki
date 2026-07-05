@@ -1,6 +1,8 @@
 # Projekt-Wiki
 
-> 🤖 **Hinweis:** Dieses Wiki sowie Teile des Projekts wurden mit Unterstützung von Künstlicher Intelligenz (KI) erstellt und strukturiert.
+> 🤖 **Hinweis zur KI:** Dieses Wiki sowie Teile des Projekts wurden mit Unterstützung von Künstlicher Intelligenz (KI) erstellt und strukturiert.
+> 🖥️ **Hinweis zum Dashboard:** In diesem Wiki wird hin und wieder ein Web-Dashboard erwähnt. Die Idee für dieses Dashboard entstand erst später im Verlauf und ist Teil des Moduls "Web-Frontends". Der Hauptfokus dieses Embedded-Systems-Projekts verblieb daher bei der Hardware und Steuerung der eigentlichen Schlüsselbox.
+
 ## Ziel
 
 Die **Smarte Schlüsselbox** ist ein personalisiertes Smart-Home-System, das den alltäglichen Griff zum Schlüsselbrett nutzt, um das Smart Home zu personalisieren, relevante Tagesinformationen bereitzustellen und vor dem Vergessen des Schlüssels zu warnen.
@@ -39,5 +41,6 @@ Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.m
 - [Features Übersicht](Features.md) – Detaillierte Feature-Spezifikationen (F01-F11)
 
 ### 🔗 Externe Links
-- [Repository](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems)
+- [Repository (Embedded Systems)](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems)
+- [Repository (Web-Frontends Dashboard)](https://github.com/M1ch1111/Web-Frontends-Schluesselbox-Steuerung)
 - [Agent-Workbench](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/tree/main/agent-workbench/projects/semesterprojekt/) – Plan, Decisions, Review-Notes
