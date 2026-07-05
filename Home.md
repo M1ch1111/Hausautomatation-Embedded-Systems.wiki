@@ -1,7 +1,8 @@
 # Projekt-Wiki
 
 > 🤖 **Hinweis zur KI:** Dieses Wiki sowie Teile des Projekts wurden mit Unterstützung von Künstlicher Intelligenz (KI) erstellt und strukturiert.
-> 🖥️ **Hinweis zum Dashboard:** In diesem Wiki wird hin und wieder ein Web-Dashboard erwähnt. Die Idee für dieses Dashboard entstand erst später im Verlauf und ist Teil des Moduls "Web-Frontends". Der Hauptfokus dieses Embedded-Systems-Projekts verblieb daher bei der Hardware und Steuerung der eigentlichen Schlüsselbox.
+
+> 🖥️ **Hinweis zum Dashboard:** In diesem Wiki wird hin und wieder ein Web-Dashboard erwähnt. Die Idee für dieses Dashboard entstand erst später im Verlauf und ist Teil des Moduls "Web-Frontends". Der Hauptfokus dieses Wikis liegt daher auf der eigentlichen Schlüsselbox.
 
 ## Ziel
 
