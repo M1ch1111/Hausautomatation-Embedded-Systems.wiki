@@ -4,9 +4,9 @@ Diese Seite dient als Template für neue Use Cases. Kopiere diese Struktur für 
 
 ---
 
-## UC01 – Schlüsselbund betreten erkannt (Beispiel)
+## UC01 – Schlüssel an Schlüsselbox aufgehängt (Beispiel)
 
-Dieser Use Case zeigt, wie ein Nutzer erkannt wird, wenn er die Schlüsselbox benutzt.
+Dieser Use Case zeigt, wie ein Nutzer erkannt wird, wenn er seinen Schlüssel an der Schlüsselbox aufhängt.
 
 ### Kurzprofil
 
@@ -21,12 +21,12 @@ Dieser Use Case zeigt, wie ein Nutzer erkannt wird, wenn er die Schlüsselbox be
 
 ### Standardablauf
 
-1. Nutzer nähert sich der Schlüsselbox
-2. RFID-Lesegerät erfasst den Schlüssel-Tag
+1. Nutzer hängt seinen Schlüssel an die Schlüsselbox
+2. RFID-Lesegerät am entsprechenden Platz erfasst den Schlüssel-Tag
 3. ESP32 sendet erkannte RFID-ID via MQTT
 4. Webanwendung identifiziert Nutzer basierend auf Zuordnung
 5. Smart-Home-Einstellungen werden aktiviert (Heizung, Licht, etc.)
-6. LCD-Display zeigt Willkommens-Nachricht mit Namen
+6. LCD-Display aktualisiert die Anzeige mit aktuellen Tagesinformationen
 
 ### Alternativer Ablauf
 
@@ -35,17 +35,17 @@ Dieser Use Case zeigt, wie ein Nutzer erkannt wird, wenn er die Schlüsselbox be
 
 ### Akzeptanzkriterien
 
-- [ ] RFID-Sensor erkennt mindestens 5 verschiedene Tags
+- [ ] RFID-Sensor erkennt mindestens 5 verschiedene Tags an den Plätzen
 - [ ] Erkannter Nutzer wird korrekt identifiziert
 - [ ] Personalisierte Einstellungen werden aktiviert
-- [ ] LCD zeigt Willkommens-Nachricht
+- [ ] LCD zeigt korrekte Tagesinformationen an
 - [ ] Erkennung erfolgt innerhalb von 5 Sekunden
 
 ### Nutzerperspektive
 
 **US01-01: Papa kommt nach Hause**
 
-"Ich (Papa) greife nach meinen Schlüsseln. Das System erkennt mich sofort (RFID), aktiviert meine Heizungs-Vorlieben (22°C) und zeigt auf dem Display: 'Willkommen Papa! Heute: Sonnig 24°C, Restmüll'."
+"Ich (Papa) hänge meinen Schlüssel an die Schlüsselbox. Das System erkennt den Schlüssel sofort (RFID), aktiviert meine Smart-Home-Vorlieben (z.B. Heizung auf 22°C) und zeigt auf dem Display die relevanten Tagesinformationen: 'Sonnig 24°C, Restmüll'."
 
 ---
 
