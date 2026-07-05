@@ -22,11 +22,11 @@ Der Benutzer kann den Alarm/die Warnung per Button an der Schlüsselbox oder per
 
 ## ✅ Akzeptanzkriterien
 
-- [ ] Button an Schlüsselbox funktioniert zuverlässig
-- [ ] Status wechselt zu `stummgeschaltet_button`
-- [ ] LCD-Alarm wird sofort deaktiviert
-- [ ] Dashboard zeigt Stummschalt-Status an
-- [ ] Stummschaltung kann per Dashboard rückgängig gemacht werden
+- [x] Button an Schlüsselbox funktioniert zuverlässig
+- [x] Status wechselt zu `stummgeschaltet_button`
+- [x] LCD-Alarm wird sofort deaktiviert
+- [x] Dashboard zeigt Stummschalt-Status an
+- [x] Stummschaltung kann per Dashboard rückgängig gemacht werden
 
 ---
 

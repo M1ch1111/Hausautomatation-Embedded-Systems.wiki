@@ -20,9 +20,9 @@ Die Smarte Schlüsselbox ist **räumlich verteilt** und kommuniziert über **MQT
   - Stromversorgung über Netzteil am ESP
 
 - **In anderem Raum**:
-  - **Raspberry Pi** → Zentrale Intelligenz mit Webanwendung & MQTT-Broker
+  - **Raspberry Pi 5** → Zentrale Intelligenz mit Dashboard, MQTT-Broker & Home Assistant (Docker)
   - Separate Stromversorgung (USB-C Netzteil)
-  - **Browser** → Zugriff auf Webanwendung von überall
+  - **Browser** → Zugriff auf Dashboard von überall
 
 ### Ablauf (mit MQTT-Kommunikation):
 1. **Sensor-Erfassung**: RFID-Lesegerät und Reed-Sensor werden vom ESP **alle paar Sekunden** abgefragt
@@ -30,7 +30,7 @@ Die Smarte Schlüsselbox ist **räumlich verteilt** und kommuniziert über **MQT
    - Topic: `schluesselbox/platz_X/erkannt` → erkannter Schlüssel (z.B. `Papa`)
    - Topic: `schluesselbox/tuer` → Tür-Status (z.B. `offen`/`geschlossen`)
    - Topic: `schluesselbox/status` → Box-Status (z.B. `normalbetrieb`)
-3. **Zentrale Verarbeitung**: Raspberry Pi empfängt MQTT-Nachrichten in der Webanwendung und entscheidet:
+3. **Zentrale Verarbeitung**: Raspberry Pi empfängt MQTT-Nachrichten im Dashboard und entscheidet:
    - Welche Informationen sollen angezeigt werden?
    - Sollte eine Warnung gezeigt werden?
    - Welche Smart-Home-Einstellungen passen zu dieser Person?
@@ -38,25 +38,26 @@ Die Smarte Schlüsselbox ist **räumlich verteilt** und kommuniziert über **MQT
    - Topic: `schluesselbox/wetter` → Wetter für LCD (z.B. `Sonnig 24°C`)
    - Topic: `schluesselbox/muell` → Müllplan für LCD (z.B. `Restmüll`)
 5. **Display-Ausgabe**: ESP empfängt die MQTT-Nachrichten und zeigt sie auf dem LCD an
-6. **Browser-Zugriff**: Benutzer kann die Webanwendung über Browser aufrufen und die Schlüsselbox überwachen/steuern
+6. **Browser-Zugriff**: Benutzer kann das Dashboard über Browser aufrufen und die Schlüsselbox überwachen/steuern
 
 ---
 
 ## Mikrocontroller / Single Board Computer
 
-### Raspberry Pi 3 B+
-![Raspberry Pi 3 B+](Bilder/Raspberry3.jpg)  
+### Raspberry Pi 5
+![Raspberry Pi 5](Bilder/Raspberry3.jpg)  
 *Quelle: [amazon.com](https://amazon.com)*
-- **Funktion**: Zentrale Computing-Einheit, läuft Webanwendung und MQTT-Broker
-- **Spezifikation**: Broadcom BCM2835 Quad-Core ARM Cortex-A53 1.4GHz, 1GB RAM, WiFi 802.11ac, Bluetooth 4.2, 40-Pin GPIO
-- **Begründung**: Ausreichend Performance für Webanwendung und MQTT-Broker, etablierte Community, kostengünstig
-- **Preis (ca.)**: 45,00 €
+- **Funktion**: Zentrale Computing-Einheit, läuft Dashboard, MQTT-Broker und Home Assistant (jeweils als Docker-Container)
+- **Spezifikation**: Broadcom BCM2712 Quad-Core ARM Cortex-A76 2.4GHz, 2GB LPDDR4X RAM, WiFi 802.11ac (Dual-Band), Bluetooth 5.0/BLE, 40-Pin GPIO
+- **Begründung**: Ausreichend Performance für Docker-Container (Dashboard, MQTT-Broker, Home Assistant), etablierte Community, kostengünstig
+- **Preis (ca.)**: 68,90 €
 - **Status**: Ausgewählt
 
 **📌 Erklärung im Projekt:**
-Der Raspberry Pi ist das "Gehirn" der Schlüsselbox. Er sitzt in einem anderen Raum und tut folgendes:
-- Läuft **Webanwendung** → Zentrale Anwendungslogik und Benutzerinterface
-- Läuft **MQTT-Broker** → Zentrale Message-Vermittlung (z.B. mosquitto)
+Der Raspberry Pi 5 ist das "Gehirn" der Schlüsselbox. Er sitzt in einem anderen Raum und betreibt alle Services als **Docker-Container**:
+- Läuft **Dashboard** (Docker-Container) → Zentrale Anwendungslogik und Benutzerinterface
+- Läuft **MQTT-Broker** (Docker-Container, mosquitto) → Zentrale Message-Vermittlung
+- Läuft **Home Assistant** (Docker-Container) → Anbindung von Smart-Home-Geräten (z.B. Philips Hue, Heizung)
 - **Empfängt MQTT-Nachrichten** vom ESP über WiFi:
   - RFID-IDs (wer greift den Schlüssel?)
   - Türstatus vom Reed-Sensor (Haustür offen/geschlossen?)
@@ -67,9 +68,9 @@ Der Raspberry Pi ist das "Gehirn" der Schlüsselbox. Er sitzt in einem anderen R
 - **Sendet Informationen per MQTT** an den ESP:
   - Wetter-Infos (z.B. "Sonnig 24°C") zum Anzeigen auf LCD
   - Müllplan (z.B. "Restmüll heute") zum Anzeigen auf LCD
-- **Hostet Webanwendung**: Browser können über HTTP/HTTPS zugreifen
+- **Hostet Dashboard**: Browser können über HTTP/HTTPS zugreifen
 - **Speichert Daten**: Protokolliert alle Zugriffe für Auswertung und Debugging
-- **Separate Stromversorgung**: Läuft auf eigenem USB-C Netzteil in anderem Raum
+- **Separate Stromversorgung**: Läuft auf eigenem USB-C Netzteil (27W) in anderem Raum
 
 ---
 
@@ -79,7 +80,7 @@ Der Raspberry Pi ist das "Gehirn" der Schlüsselbox. Er sitzt in einem anderen R
 ![RFID Lesegerät](Bilder/rfid.jpg)  
 - **Funktion**: Erkennung von RFID-Karten/Tags zum Identifizieren der Schlüssel und Nutzer
 - **Spezifikation**: Betriebsspannung 3,3V, Stromaufnahme 13-26mA, Frequenz 13,56 MHz, Leseabstand 0-60mm, SPI-Protokoll, Max. 10 Mbit/s, Betriebstemperatur -20~80°C, inkl. Karte & Dongle
-- **Begründung**: SPI-Schnittstelle kompatibel mit Raspberry Pi, sichere Methode zur Erkennung von Schlüsseln/Nutzern
+- **Begründung**: SPI-Schnittstelle kompatibel mit ESP32, sichere Methode zur Erkennung von Schlüsseln/Nutzern
 - **Preis (ca.)**: 12,00 €
 - **Status**: Ausgewählt
 
@@ -102,8 +103,8 @@ Das RFID-Lesegerät ist die "Erkennungs-Augen" der Schlüsselbox. Es:
 - **Status**: Ausgewählt
 
 **📌 Erklärung im Projekt:**
-Der Reed-Sensor ist die "Türstatus-Überwachung" der Schlüsselbox. Funktionsweise:
-- **Mechanischer Kontakt**: Magnet an der Boxklappе → Kontakt schließt sich, wenn Tür geschlossen ist
+Der Reed-Sensor überwacht den **Haustür-Status**. Funktionsweise:
+- **Mechanischer Kontakt**: Magnet an der Haustür → Kontakt schließt sich, wenn Tür geschlossen ist
 - **Regelmäßige Abfrage**: Der ESP fragt den Reed-Sensor **alle paar Sekunden** ab und sendet den Status an den Raspi
 - **Status-Übermittlung**: ESP sendet per MQTT (Topic: `schluesselbox/tuer`, Werte: `offen` oder `geschlossen`)
 - **Haustür-Überwachung**: Der Raspi weiß, ob die Haustür gerade offen steht oder nicht
@@ -140,9 +141,9 @@ Das LCD-Display ist die "Informations-Schnittstelle" zwischen Schlüsselbox und 
 ### ESP32 NodeMCU Development Board (USB-C)
 ![ESP32 NodeMCU](Bilder/NODEMCU-ESP32.jpg)  
 *Quelle: [reichelt.de](https://www.reichelt.de)*
-- **Funktion**: Zusätzliche Microcontroller-Unit für WiFi/Bluetooth, alternative oder komplementäre Steuerungseinheit
+- **Funktion**: Zentrale Datenerfassungs- und Kommunikationseinheit in der Schlüsselbox, verbindet Sensoren per WiFi/MQTT mit dem Raspberry Pi
 - **Spezifikation**: 2.4 GHz WiFi, Bluetooth, USB-C, CH340 Chip, GPIO-Pins
-- **Begründung**: Ergänzung zum Raspberry Pi für dezentrale Verarbeitung oder als Redundanz, WiFi/Bluetooth für Konnektivität
+- **Begründung**: Kostengünstige lokale Datenerfassung mit WiFi-Anbindung, Arduino-kompatibel, ausreichend GPIO-Pins für alle Sensoren
 - **Preis (ca.)**: 6,00 €
 - **Status**: Ausgewählt
 
@@ -170,7 +171,7 @@ Der ESP32 ist die **zentrale Kommunikationsschnittstelle** zwischen Sensoren und
 
 ### Stromversorgung
 - **Funktion**: Spannungsversorgung für alle Komponenten
-- **Spezifikation**: Für Raspberry Pi 3 B+ empfohlen: Micro-USB Netzteil 12.5W+, für Sensoren/Display: Spannungsregler
+- **Spezifikation**: Für Raspberry Pi 5 empfohlen: USB-C Netzteil 27W (5V/5A), für Sensoren/Display: Spannungsregler
 - **Begründung**: Stabiler Betrieb aller Komponenten erforderlich
 - **Preis (ca.)**: TBD
 - **Status**: Zu kaufen
@@ -187,7 +188,7 @@ Die Stromversorgung ist die "Lebensader" des Gesamtsystems mit **zwei separaten 
    - Vorteil: Räumliche Trennung, ESP-Netzteil sitzt nah bei den Sensoren
 
 2. **Netz für Raspberry Pi** (anderer Raum):
-   - USB-C Netzteil 15W+ für Raspberry Pi
+   - USB-C Netzteil 27W (5V/5A) für Raspberry Pi 5
    - Separate Stromversorgung, nicht abhängig von der Box
    - Vorteil: Raspberry Pi läuft auch wenn Box ausgeschaltet ist
 
@@ -258,7 +259,7 @@ Jumper-Kabel und Lochrasterplatine sind die "Nervenbahnen" des Systems in der Bo
 
 | Kategorie | Komponente | Status | Kosten (ca.) |
 |---|---|---|---|
-| Mikrocontroller | Raspberry Pi 3 B+ 1GB | Ausgewählt | 68,90 € |
+| Mikrocontroller | Raspberry Pi 5 2GB | Ausgewählt | 68,90 € |
 | Sensoren | RFID Lesegerät + Reed-Sensor | Ausgewählt | 15,80 € |
 | Display | LCD1602 RGB Modul | Ausgewählt | 13,90 € |
 | Konnektivität | ESP32 NodeMCU | Ausgewählt | 6,00 € |

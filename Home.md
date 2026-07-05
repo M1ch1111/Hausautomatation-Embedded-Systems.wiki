@@ -1,10 +1,11 @@
 # Projekt-Wiki
 
+> 🤖 **Hinweis:** Dieses Wiki sowie Teile des Projekts wurden mit Unterstützung von Künstlicher Intelligenz (KI) erstellt und strukturiert.
 ## Ziel
 
 Die **Smarte Schlüsselbox** ist ein personalisiertes Smart-Home-System, das den alltäglichen Griff zum Schlüsselbrett nutzt, um das Smart Home zu personalisieren, relevante Tagesinformationen bereitzustellen und vor dem Vergessen des Schlüssels zu warnen.
 
-Detailed: → [Projektvision.md](Projektvision.md)
+Details: → [Projektvision.md](Projektvision.md)
 ## Team
 
 - Michael Wiebe
@@ -39,4 +40,4 @@ Detaillierter Meilenstein- und Feature-Überblick: → **[Projektplan.md](Plan.m
 
 ### 🔗 Externe Links
 - [Repository](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems)
-- [Agent-Workbench](../agent-workbench/projects/semesterprojekt/) – Plan, Decisions, Review-Notes
+- [Agent-Workbench](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/tree/main/agent-workbench/projects/semesterprojekt/) – Plan, Decisions, Review-Notes

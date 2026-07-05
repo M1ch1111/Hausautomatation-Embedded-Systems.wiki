@@ -1,4 +1,4 @@
-# ADR05: Warum eigene Webanwendung statt Home Assistant / fertige Lösungen?
+# ADR05: Warum eigenes Dashboard als Kernlogik statt Home Assistant?
 
 **Status:** ✅ **Akzeptiert**  
 **Bezug:** Software-Architektur, Backend  
@@ -17,22 +17,23 @@ Die Verwendung einer mächtigen fertigen Lösung nimmt viel Entwicklungsarbeit a
 
 ## Entscheidung
 
-Wir entwickeln eine **eigene, maßgeschneiderte Webanwendung** (z.B. mit Python/Flask oder Node.js), anstatt eine existierende Plattform wie Home Assistant zu verwenden.
+Wir entwickeln ein **eigenes, maßgeschneidertes Dashboard** für die Kernlogik (Schlüsselerkennung, Warnungen, Display-Steuerung, Protokollierung). **Home Assistant** wird ergänzend als **Bridge für Smart-Home-Geräte** eingesetzt (z.B. Philips Hue, Heizung), nicht als zentrale Plattform.
 
 ---
 
 ## Begründung
 
 - **Lernziel des Moduls:** Eines der Kernziele dieses Projekts ist es, die gesamten Zusammenhänge eines IoT-Systems von der Hardware über die Protokolle (MQTT) bis hin zum Backend und Frontend selbst zu verstehen und zu programmieren.
-- **Volle Flexibilität:** Eine eigene Anwendung erlaubt es, exakt die Features (Wetter-Anzeige, Müllkalender, spezifisches Nutzer-Dashboard) so zu designen, wie sie für den Use-Case der Schlüsselbox optimal sind, ohne Workarounds für komplexe Plattformen suchen zu müssen.
-- **Ressourcenschonend:** Eine minimalistische Webanwendung benötigt weniger Ressourcen auf dem Raspberry Pi als ein kompletter Home Assistant Server.
+- **Volle Flexibilität:** Ein eigenes Dashboard erlaubt es, exakt die Features (Wetter-Anzeige, Müllkalender, spezifisches Nutzer-Dashboard) so zu designen, wie sie für den Use-Case der Schlüsselbox optimal sind.
+- **Home Assistant als Bridge:** Statt alles selbst zu programmieren, wird Home Assistant gezielt für die Smart-Home-Geräte-Integration eingesetzt. So profitiert man von der riesigen Geräte-Unterstützung, ohne die Kernlogik abzugeben.
+- **Ressourcenschonend:** Durch Docker-Container laufen Dashboard, MQTT-Broker und Home Assistant isoliert und effizient auf dem Raspberry Pi 5.
 
 ---
 
 ## Alternativen (überlegt, aber verworfen)
 
-### Alternative 1: Home Assistant
-Bietet eine riesige Community und einfache Integration von MQTT. Für ein reales Produktszenario wäre dies eventuell die bessere Wahl. Im akademischen Kontext dieses Projekts wurde es jedoch verworfen, um die Programmierkompetenz in der eigenen Webentwicklung zu schärfen.
+### Alternative 1: Home Assistant als einzige Plattform
+Bietet eine riesige Community und einfache Integration von MQTT. Für ein reales Produktszenario wäre dies eventuell the bessere Wahl. Im akademischen Kontext dieses Projekts wurde es als **alleinige Plattform** verworfen, um die Programmierkompetenz in der eigenen Webentwicklung zu schärfen. **Jedoch wird Home Assistant gezielt als Bridge für Smart-Home-Geräte eingesetzt.**
 
 ### Alternative 2: Cloud-Lösungen (AWS IoT, Blynk etc.)
 Verlagert die Logik in die Cloud. Dies widerspricht dem Konzept einer lokalen und privaten Smart-Home-Lösung und macht das System abhängig von der Internetverbindung.
@@ -43,12 +44,13 @@ Verlagert die Logik in die Cloud. Dies widerspricht dem Konzept einer lokalen un
 
 ### ✅ Positiv
 - Maximaler Lerneffekt in Backend-Entwicklung und Protokoll-Integration
-- Maßgeschneidertes, aufgeräumtes User Interface
-- Geringer Ressourcenverbrauch auf dem Raspberry Pi
+- Maßgeschneidertes, aufgeräumtes User Interface für die Schlüsselbox
+- Home Assistant ermöglicht trotzdem einfache Anbindung bestehender Smart-Home-Geräte
+- Docker-Container halten alle Services sauber getrennt
 
 ### ⚠️ Negativ / Risiko
-- Höherer Entwicklungsaufwand (Dashboard, Logging, Logik muss selbst programmiert werden)
-- Anbindung an bestehende Smart-Home-Systeme (z.B. Philips Hue) muss manuell über APIs gelöst werden, anstatt fertige Plugins zu nutzen.
+- Höherer Entwicklungsaufwand für das eigene Dashboard (Logging, Logik muss selbst programmiert werden)
+- Zwei Systeme zu warten (eigenes Dashboard + Home Assistant)
 
 ### 📝 Folgearbeit
 - Architektur der Webanwendung festlegen (Backend, Frontend)

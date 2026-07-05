@@ -22,12 +22,12 @@ Das System warnt den Benutzer, wenn er die Schlüsselbox verlassen will, aber di
 
 ## ✅ Akzeptanzkriterien
 
-- [ ] System erkennt, wenn Nutzer ohne Schlüssel gehen will
-- [ ] Reed-Sensor Status wird korrekt geprüft
-- [ ] Alarm wird ausgelöst, wenn Schlüssel fehlen
-- [ ] LCD wird rot und zeigt Warnung an
-- [ ] Warnung kann per Button oder Dashboard stummgeschaltet werden
-- [ ] Dashboard zeigt Warnung-Status an
+- [x] System erkennt, wenn Nutzer ohne Schlüssel gehen will
+- [x] Reed-Sensor Status wird korrekt geprüft
+- [x] Alarm wird ausgelöst, wenn Schlüssel fehlen
+- [x] LCD wird rot und zeigt Warnung an
+- [x] Warnung kann per Button oder Dashboard stummgeschaltet werden
+- [x] Dashboard zeigt Warnung-Status an
 
 ---
 

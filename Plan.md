@@ -12,7 +12,7 @@
 | **Ziel** | Schlüsselbox nutzen als Smart-Home-Touchpoint für Personalisierung, Informationen & Schlüsselsicherheit |
 | **Team** | Michael Wiebe|
 | **Start** | SoSe 2026 |
-| **Abgabe** | [Semesterende] |
+| **Abgabe** | Juli 2026 |
 | **Status** | ⏳ **M4 (Fast fertig)** – M1-M3 abgeschlossen, M4 läuft noch (Tests, Dokumentation, Demo) |
 
 ---
@@ -27,7 +27,7 @@
 
 - [x] **F1.1:** Systemarchitektur definiert
   - Komponenten-Übersicht: [Komponenten.md](Komponenten.md)
-  - Entscheidungen: [agent-workbench/decisions.md](../agent-workbench/projects/semesterprojekt/decisions.md)
+  - Entscheidungen: [agent-workbench/decisions.md](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/blob/main/agent-workbench/projects/semesterprojekt/decisions.md)
 
 - [x] **F1.2:** Anforderungen dokumentiert
   - In Scope: [Scope.md](Scope.md#in-scope)
@@ -108,15 +108,15 @@
   - Anforderung: Dashboard kann Status vom ESP abfragen
   - Status: ✅ Fertig
 
-- [x] **F10:** Remote-Überwachung
+- [ ] **F10:** Remote-Überwachung
   - Wiki: [F10-Remote-Überwachung](F10-Remote-Überwachung)
   - Anforderung: Web-Dashboard mit Echtzeit-Status
-  - Status: ✅ Fertig
+  - Status: 🔄 In Arbeit
 
-- [x] **F11:** Protokollierung / Audit-Trail
+- [ ] **F11:** Protokollierung / Audit-Trail
   - Wiki: [F11-Protokollierung](F11-Protokollierung)
   - Anforderung: Alle Zugriffe werden protokolliert
-  - Status: ✅ Fertig
+  - Status: 🔄 In Arbeit
 
 - [x] **Tests & Validierung**
   - Unit & Integrationstests für kritische Logik
@@ -163,4 +163,4 @@ Siehe [Scope.md → Akzeptanzkriterien](Scope.md#akzeptanz-grobe-kriterien)
 - **Komponenten-Übersicht:** [Komponenten.md](Komponenten.md)
 - **Way of Working:** [Way-of-Working.md](Way-of-Working.md)
 - **Feature-Template:** [Feature-Template.md](Feature-Template.md)
-- **Agent-Workbench:** [Plan](../agent-workbench/projects/semesterprojekt/plan.md), [Decisions](../agent-workbench/projects/semesterprojekt/decisions.md), [Review-Notes](../agent-workbench/projects/semesterprojekt/review-notes.md)
+- **Agent-Workbench:** [Plan](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/blob/main/agent-workbench/projects/semesterprojekt/plan.md), [Decisions](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/blob/main/agent-workbench/projects/semesterprojekt/decisions.md), [Review-Notes](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/blob/main/agent-workbench/projects/semesterprojekt/review-notes.md)

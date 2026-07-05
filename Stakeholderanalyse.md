@@ -7,7 +7,7 @@ Diese Analyse identifiziert und bewertet alle Stakeholder des Semesterprojekts "
 | Stakeholder | Interesse | Einfluss | Priorität | Strategie |
 |---|---|---|---|---|
 | Student / Entwickler | Hoch | Hoch | [KRITISCH] | Selbstmanagement, Lernziele, Zeitmanagement |
-| Betreuer/Dozenten | Mittel | Niedrig | [WICHTIG] | Bewertung am Projektende |
+| Betreuer/Dozenten | Mittel | Hoch | [KRITISCH] | Bewertung am Projektende |
 | Endnutzer (Familie/Tests) | Mittel | Mittel | [WICHTIG] | Gelegentliche Tests, pragmatisches Feedback |
 | Smart-Home-Community | Niedrig | Niedrig | [OPTIONAL] | Optional: Lessons Learned teilen nach Abschluss |
 

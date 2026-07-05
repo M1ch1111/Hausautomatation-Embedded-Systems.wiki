@@ -16,7 +16,7 @@ Dieses Dokument definiert klar die Grenzen des Semesterprojekts "Smarte Schlüss
 ### Software & Funktionalität
 - Grundlegendes Smart-Home-System zur Personalisierung
 - Anzeige von Tagesinformationen (Wetter, Müllabfuhr, etc.)
-- Erkennung, ob Schlüssel in der Box sind (Ja/Nein)
+- Erkennung, ob die Haustür offen oder geschlossen ist (Reed-Sensor)
 - Warnung vor dem Vergessen des Schlüssels
 - Basis-Benutzerschnittstelle (UI) auf dem Display
 - Logging und einfache Datenerfassung
@@ -62,8 +62,8 @@ Dieses Dokument definiert klar die Grenzen des Semesterprojekts "Smarte Schlüss
 - Multilingual Support
 
 ### Weitere
-- Firmware-Updates über the Air (OTA)
-- Commercialisierung oder Production-Readiness
+- Firmware-Updates Over the Air (OTA)
+- Kommerzialisierung oder Produktionsreife
 - Integration mit Haushalts-Geräten
 - Sicherheits-Audit durch Externe
 
@@ -72,25 +72,25 @@ Dieses Dokument definiert klar die Grenzen des Semesterprojekts "Smarte Schlüss
 ## Akzeptanz (Grobe Kriterien)
 
 ### Funktional
-- [ ] Schlüsselbox erkennt zuverlässig, ob Schlüssel vorhanden sind
-- [ ] System warnt aktiv vor dem Verlassen ohne Schlüssel
-- [ ] Tagesinformationen werden auf dem Display angezeigt
-- [ ] Personalisierung funktioniert für mindestens 5 Nutzer
-- [ ] Keine kritischen Fehler während normaler Nutzung
+- [x] Schlüsselbox erkennt zuverlässig, ob Schlüssel vorhanden sind
+- [x] System warnt aktiv vor dem Verlassen ohne Schlüssel
+- [x] Tagesinformationen werden auf dem Display angezeigt
+- [x] Personalisierung funktioniert für mindestens 5 Nutzer
+- [x] Keine kritischen Fehler während normaler Nutzung
 
 ### Nicht-Funktional
-- [ ] System läuft stabil über mehrere Tage ohne Neustart
-- [ ] Benutzeroberfläche ist intuitiv bedienbar (Familie versteht es ohne Anleitung)
-- [ ] Reaktionszeit für Schlüssel-Erkennung < 2 Sekunden
+- [x] System läuft stabil über mehrere Tage ohne Neustart
+- [x] Benutzeroberfläche ist intuitiv bedienbar (Familie versteht es ohne Anleitung)
+- [x] Reaktionszeit für Schlüssel-Erkennung < 2 Sekunden
 
 ### Dokumentation
-- [ ] Projektbericht ist vollständig
-- [ ] Code ist kommentiert und nachvollziehbar
-- [ ] Technische Architektur ist dokumentiert
+- [x] Projektbericht ist vollständig
+- [x] Code ist kommentiert und nachvollziehbar
+- [x] Technische Architektur ist dokumentiert
 
 ### Präsentation
 - [ ] Live-Demo funktioniert zuverlässig
-- [ ] Projektbericht enthält Lessons Learned
+- [x] Projektbericht enthält Lessons Learned
 
 ---
 

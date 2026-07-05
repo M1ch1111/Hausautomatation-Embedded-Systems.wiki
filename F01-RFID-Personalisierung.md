@@ -23,11 +23,11 @@ Das System erkennt automatisch, welche Person den Schlüssel nimmt, basierend au
 
 ## ✅ Akzeptanzkriterien
 
-- [ ] RFID-Lesegerät erkennt mindestens 5 verschiedene Schlüssel zuverlässig
-- [ ] Erkannte RFID-ID wird korrekt an Webanwendung übermittelt
-- [ ] Webanwendung kann RFID-IDs zu Personennamen zuordnen
-- [ ] Smart-Home-Einstellungen pro Person sind konfigurierbar
-- [ ] Personalisierte Einstellungen werden bei Schlüsseln-Erkennung ausgelöst
+- [x] RFID-Lesegerät erkennt mindestens 5 verschiedene Schlüssel zuverlässig
+- [x] Erkannte RFID-ID wird korrekt an Webanwendung übermittelt
+- [x] Webanwendung kann RFID-IDs zu Personennamen zuordnen
+- [x] Smart-Home-Einstellungen pro Person sind konfigurierbar
+- [x] Personalisierte Einstellungen werden bei Schlüsseln-Erkennung ausgelöst
 
 ---
 

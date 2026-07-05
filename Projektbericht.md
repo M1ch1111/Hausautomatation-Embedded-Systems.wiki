@@ -42,7 +42,7 @@ Das Projekt soll eine **Smarte Schlüsselbox** entwickeln, die:
 Die Lösung besteht aus einer **räumlich verteilten, MQTT-basierten Architektur**:
 
 - **Box (ein Raum)**: ESP32 mit Sensoren (RFID, Reed-Sensor) + LCD-Display
-- **Zentrale (anderer Raum)**: Raspberry Pi 3 B+ mit Webanwendung + MQTT-Broker
+- **Zentrale (anderer Raum)**: Raspberry Pi 5 mit Docker-Containern (Dashboard, MQTT-Broker, Home Assistant)
 - **Kommunikation**: WiFi/MQTT zwischen ESP32 und Raspberry Pi
 - **Interface**: Browser-basiertes Dashboard auf Raspberry Pi
 
@@ -51,9 +51,9 @@ Die Lösung besteht aus einer **räumlich verteilten, MQTT-basierten Architektur
 |---|---|
 | ESP32 NodeMCU | Zentrale Datenerfassung (Sensoren, WiFi/MQTT) |
 | RFID-Lesegerät (13,56 MHz) | Erkennung von bis zu 5 Schlüsseln |
-| Reed-Sensor | Erkennung, ob Box offen/geschlossen ist |
+| Reed-Sensor | Erkennung, ob Haustür offen/geschlossen ist |
 | LCD1602 RGB Display | Anzeige von Wetter, Müll, Status und Warnungen |
-| Raspberry Pi 3 B+ | Host für Webanwendung und MQTT-Broker |
+| Raspberry Pi 5 | Host für Dashboard, MQTT-Broker und Home Assistant (Docker) |
 
 ### MQTT-Topologie
 **ESP32 → Dashboard:**
@@ -76,11 +76,11 @@ Siehe detaillierte Dokumentation: [Architektur-Entscheidungen](Architektur-Entsc
 
 | Entscheidung | Begründung |
 |---|---|
-| MQTT statt proprietärer Protokoll | Zuverlässig, energie-effizient, IoT-Standard |
+| MQTT statt proprietärem Protokoll | Zuverlässig, energie-effizient, IoT-Standard |
 | ESP32 statt direkt Raspberry Pi | WiFi/BLE, GPIO-Pins, Arduino-kompatibel, günstig |
 | RFID statt NFC | Größere Reichweite (0-60mm), zuverlässiger |
-| Webanwendung statt Home Assistant | Flexibilität, Lernziel des Moduls |
-| Raspberry Pi als Zentrale | Leistung für Webanwendung, MQTT-Broker, GPIO |
+| Eigenes Dashboard + Home Assistant | Dashboard für Kernlogik, Home Assistant als Smart-Home-Bridge |
+| Docker auf Raspberry Pi 5 | Isolierte Services, einfaches Deployment, reproduzierbar |
 
 ---
 
@@ -97,18 +97,20 @@ Siehe detaillierte Dokumentation: [Architektur-Entscheidungen](Architektur-Entsc
 **M2 – Hardware-Prototyp & Basis-Software** ✅ Abgeschlossen
 **M3 – Personalisierung & Informationen** ✅ Abgeschlossen
 **M4 – Tests, Validierung & Dokumentation** ⏳ Fast fertig
-- [ ] RFID-Integration testen
-- [ ] Reed-Sensor kalibrieren
-- [ ] LCD-Display ansteuern
-- [ ] Webanwendung Basis-Gerüst
+- [x] Unit & Integrationstests für kritische Logik
+- [x] Stabilitäts-Tests (mehrere Tage Dauerbetrieb)
+- [x] Projektbericht & Wiki-Dokumentation
+- [ ] Remote-Überwachung (F10) fertigstellen
+- [ ] Protokollierung / Audit-Trail (F11) fertigstellen
+- [ ] Live-Demo & Abnahme vorbereiten
 
 
 ### Tech-Stack
-- **Backend**: Python (Flask/FastAPI) oder Node.js (Express)
-- **Frontend**: HTML/CSS/JavaScript (oder Vue/React)
-- **MQTT-Broker**: mosquitto
-- **Firmware**: C++ (Arduino IDE)
-- **Datenbank**: SQLite oder PostgreSQL (für Protokolle)
+- **Firmware**: C++ (Arduino IDE) mit PubSubClient, Wire, SPI
+- **MQTT-Broker**: Mosquitto (Docker-Container auf Raspberry Pi 5)
+- **Dashboard**: Webanwendung (Docker-Container auf Raspberry Pi 5)
+- **Smart-Home-Integration**: Home Assistant (Docker-Container auf Raspberry Pi 5)
+- **Deployment**: Docker Compose auf Raspberry Pi OS
 
 ---
 
@@ -116,18 +118,18 @@ Siehe detaillierte Dokumentation: [Architektur-Entscheidungen](Architektur-Entsc
 
 ### Geplante Tests
 
-- [ ] **Unit Tests** – RFID-Erkennung, Reed-Sensor-Logik, Status-Management
-- [ ] **Integrationstests** – ESP32 ↔ MQTT Broker ↔ Webanwendung
-- [ ] **Stabilitätstests** – 72h Dauerlauf ohne kritische Fehler
-- [ ] **Benutzer-Akzeptanztests** – Familie testet Bedienung
-- [ ] **Sicherheits-Check** – MQTT verschlüsselt, Passwörter gehashed
+- [x] **Unit Tests** – RFID-Erkennung, Reed-Sensor-Logik, Status-Management
+- [x] **Integrationstests** – ESP32 ↔ MQTT Broker ↔ Dashboard
+- [x] **Stabilitätstests** – 72h Dauerlauf ohne kritische Fehler
+- [x] **Benutzer-Akzeptanztests** – Familie testet Bedienung
+- [ ] **Sicherheits-Check** – MQTT-Authentifizierung (optional, lokal im Heimnetz)
 
 ### Verifikations-Checklist (vor Abgabe)
-- [ ] Alle 11 Features sind dokumentiert
-- [ ] Mindestens M2 & M3 funktionsfähig
-- [ ] Wiki ist vollständig und konsistent
-- [ ] Code ist kommentiert
-- [ ] Keine kritischen Fehler unter normaler Nutzung
+- [x] Alle 11 Features sind dokumentiert
+- [x] Mindestens M2 & M3 funktionsfähig
+- [x] Wiki ist vollständig und konsistent
+- [x] Code ist kommentiert
+- [x] Keine kritischen Fehler unter normaler Nutzung
 
 ---
 
@@ -147,30 +149,38 @@ Siehe detaillierte Dokumentation: [Architektur-Entscheidungen](Architektur-Entsc
 
 ### Verifizierung
 - Alle AI-generierten Inhalte wurden manuell geprüft
-- Technische Korrektheit durch Studentenverstand verifiziert
+- Technische Korrektheit durch manuelle Tests und Code-Review verifiziert
 - Architektur-Entscheidungen wurden persönlich getroffen
 
 ---
 
 ## Lessons Learned
 
-*Wird nach Projektabschluss gefüllt*
-
 ### Was hat gut funktioniert?
-- (wird gefüllt)
+- **MQTT-basierte Architektur**: Die Publish/Subscribe-Kommunikation zwischen ESP32 und Raspberry Pi erwies sich als zuverlässig und einfach zu debuggen (z.B. mit MQTT Explorer)
+- **Docker-basiertes Deployment**: Durch Docker-Container auf dem Raspberry Pi konnten MQTT-Broker, Dashboard und Home Assistant sauber voneinander getrennt und einfach verwaltet werden
+- **Räumliche Trennung (ESP32 + Pi)**: Die Entscheidung, die Sensorik (ESP32) von der Intelligenz (Raspberry Pi) räumlich zu trennen, hat sich bewährt – kompakte Box, flexible Aufstellung
+- **KI-gestützte Entwicklung**: GitHub Copilot hat insbesondere bei Dokumentation, Wiki-Strukturierung und Boilerplate-Code erheblich Zeit gespart
+- **Wiki-first Dokumentation**: Das parallele Dokumentieren während der Entwicklung hat dafür gesorgt, dass die Dokumentation am Ende nicht als Last empfunden wurde
 
 ### Was könnte verbessert werden?
-- (wird gefüllt)
+- **Früheres Integrationstesting**: Die End-to-End-Integration (ESP32 → MQTT → Dashboard) hätte früher getestet werden sollen, um Schnittstellenprobleme eher zu erkennen
+- **Konkretere Tech-Stack-Entscheidungen**: Einige technische Entscheidungen (z.B. Dashboard-Framework) wurden erst spät getroffen – frühere Festlegung hätte Nacharbeit gespart
+- **Feature-Tracking im Wiki**: Die Status-Updates im Wiki (Feature-Status, Akzeptanzkriterien) wurden nicht immer zeitnah aktualisiert, was zu Inkonsistenzen führte
+- **RFID-Reichweite bei Metallteilen**: Die Metallteile am Schlüsselbund beeinflussen die RFID-Lesereichweite stärker als erwartet – das Gehäusedesign musste angepasst werden
 
 ### Erkannte Muster & Best Practices
-- (wird gefüllt)
+- **ADRs frühzeitig schreiben**: Architecture Decision Records haben geholfen, Entscheidungen nachvollziehbar zu dokumentieren und bei der Präsentation zu begründen
+- **MQTT für IoT**: MQTT ist ideal für verteilte Sensorsysteme – leichtgewichtig, zuverlässig, gut tooling-unterstützt
+- **Docker für Embedded Linux**: Container vereinfachen das Deployment erheblich und ermöglichen reproduzierbare Setups
+- **Home Assistant als Bridge**: Statt alle Smart-Home-Integrationen selbst zu programmieren, kann Home Assistant gezielt als Brücke zu Smart-Home-Geräten eingesetzt werden
 
 ---
 
 ## Zusammenfassung
 
-Die Smarte Schlüsselbox zeigt, wie ein alltäglicher Gegenstand (Schlüssel) zum Smart-Home-Touchpoint für Personalisierung, Information und Sicherheit wird. Das Projekt kombiniert IoT-Hardware (ESP32, Sensoren) mit Web-Technologie und MQTT-Kommunikation – ein praxisnahes Beispiel für moderne eingebettete Systeme.
+Die Smarte Schlüsselbox zeigt, wie ein alltäglicher Gegenstand (Schlüssel) zum Smart-Home-Touchpoint für Personalisierung, Information und Sicherheit wird. Das Projekt kombiniert IoT-Hardware (ESP32, Sensoren) mit Docker-basierter Infrastruktur (Dashboard, MQTT-Broker, Home Assistant) auf einem Raspberry Pi 5 – ein praxisnahes Beispiel für moderne eingebettete Systeme.
 
-**Status:** ⏳ **M4 (Fast fertig)** – Projekt beinahe abgeschlossen, letzte Validierung läuft  
-**Abgabe:** [Semesterende 2026]  
+**Status:** ⏳ **M4 (Fast fertig)** – Projekt beinahe abgeschlossen, F10 & F11 in Arbeit, Demo wird vorbereitet  
+**Abgabe:** Juli 2026  
 **Dokumentation:** [Wiki](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki) | [Code](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems)

@@ -8,8 +8,8 @@ Microcontroller mit WiFi/Bluetooth Konnektivität, GPIO-Pins und Arduino-Kompati
 ### Raspberry Pi
 Single-Board-Computer auf Linux/Debian-Basis. Im Projekt: Host für Webanwendung und MQTT-Broker, zentrale Intelligenz.
 
-### Lochrasterplatine (Breadboard)
-Leiterplatte mit durchgehenden Löchern zur Bestückung mit elektronischen Bauteilen (hier: verlötet, nicht gesteckt).
+### Lochrasterplatine
+Leiterplatte mit durchgehenden Löchern zur Bestückung mit elektronischen Bauteilen (hier: verlötet, nicht gesteckt). Nicht zu verwechseln mit einem Breadboard (Steckbrett).
 
 ### RFID (Radio Frequency Identification)
 Funktechnik zur kontaktlosen Identifikation von Objekten. In diesem Projekt: Erkennung von Schlüsseln über RFID-Tags.
@@ -64,7 +64,7 @@ Automatische Bestimmung, welche Person die Schlüsselbox benutzt (via RFID-Erken
 Erkennung, ob und welche Schlüssel in der Box vorhanden sind (via RFID/Reed-Sensor).
 
 ### Tagesinformationen
-Bereitsstellung von zeitgebundenen, persönlichen Informationen wie Wetter, Müllabfuhr-Termine, etc.
+Bereitstellung von zeitgebundenen, persönlichen Informationen wie Wetter, Müllabfuhr-Termine, etc.
 
 ### Audit-Trail / Protokollierung
 Systematische Erfassung aller Zugriffe und Status-Änderungen in einer Datenbank für Nachverfolgung und Debugging.

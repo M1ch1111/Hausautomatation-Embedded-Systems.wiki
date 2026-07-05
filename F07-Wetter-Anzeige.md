@@ -23,12 +23,12 @@ Die Webanwendung versorgt das LCD-Display mit aktuellen Wetter-Informationen. De
 
 ## ✅ Akzeptanzkriterien
 
-- [ ] Webanwendung ruft Wetter-API ab
-- [ ] Wetter-Daten werden korrekt formatiert
-- [ ] MQTT-Topic `schluesselbox/wetter` wird mit Wert gefüllt
-- [ ] ESP32 empfängt Wetter-Daten
-- [ ] LCD zeigt Wetter korrekt an
-- [ ] Format: maximal 16 Zeichen pro Zeile
+- [x] Webanwendung ruft Wetter-API ab
+- [x] Wetter-Daten werden korrekt formatiert
+- [x] MQTT-Topic `schluesselbox/wetter` wird mit Wert gefüllt
+- [x] ESP32 empfängt Wetter-Daten
+- [x] LCD zeigt Wetter korrekt an
+- [x] Format: maximal 16 Zeichen pro Zeile
 
 ---
 

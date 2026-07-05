@@ -108,4 +108,4 @@ Eine Funktion / ein Bugfix gilt als fertig, wenn:
 - ✅ **Verantwortung** – Du bist verantwortlich für Korrektheit und Design (Agent ist Helfer, nicht Ersatz)
 - ✅ **Fakten absichern** – Code testen, APIs verifizieren, Quellen checken
 - ✅ **Prompt-Dokumentation** – Wichtige/komplexe Prompts in `agent-workbench/prompts/` speichern (mit Kontext und Ergebnis)
-- ✅ **Review-Standard** – Siehe [Copilot-Anweisungen](.github/copilot-instructions.md): Fachlich korrekt, Annahmen markiert, nachvollziehbar begründet
+- ✅ **Review-Standard** – Siehe [Copilot-Anweisungen](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/blob/main/.github/copilot-instructions.md): Fachlich korrekt, Annahmen markiert, nachvollziehbar begründet

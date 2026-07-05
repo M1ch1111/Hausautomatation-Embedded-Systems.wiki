@@ -48,4 +48,4 @@
 
 ---
 
-**Status:** ⏳ **M4 (Fast fertig)** – Alle Features fertig, Tests & Doku im Gange
+**Status:** ⏳ **M4 (Fast fertig)** – Projekt in finaler Phase, letzte Tests & Dokumentation

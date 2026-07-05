@@ -22,11 +22,11 @@ Die Schlüsselbox kann bis zu 5 verschiedene Schlüssel gleichzeitig verwalten. 
 
 ## ✅ Akzeptanzkriterien
 
-- [ ] System erkennt bis zu 5 verschiedene RFID-Tags eindeutig
-- [ ] Jeder Platz hat eigenes Erkannungs-Topic (`schluesselbox/platz_1/erkannt`, etc.)
-- [ ] Mehrere Schlüssel können gleichzeitig präsent sein
-- [ ] Personen-Namen können pro Platz konfiguriert werden
-- [ ] Jeder Schlüssel wird korrekt erkannt und angezeigt
+- [x] System erkennt bis zu 5 verschiedene RFID-Tags eindeutig
+- [x] Jeder Platz hat eigenes Erkannungs-Topic (`schluesselbox/platz_1/erkannt`, etc.)
+- [x] Mehrere Schlüssel können gleichzeitig präsent sein
+- [x] Personen-Namen können pro Platz konfiguriert werden
+- [x] Jeder Schlüssel wird korrekt erkannt und angezeigt
 
 ---
 

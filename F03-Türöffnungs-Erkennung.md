@@ -2,7 +2,7 @@
 
 ## 📌 Übersicht
 
-Der Reed-Sensor überwacht, ob die Schlüsselbox offen oder geschlossen ist. Diese Information wird kontinuierlich an die Webanwendung übertragen.
+Der Reed-Sensor überwacht, ob die Haustür offen oder geschlossen ist. Diese Information wird kontinuierlich an die Webanwendung übertragen.
 
 ---
 
@@ -22,11 +22,11 @@ Der Reed-Sensor überwacht, ob die Schlüsselbox offen oder geschlossen ist. Die
 
 ## ✅ Akzeptanzkriterien
 
-- [ ] Reed-Sensor erkennt Türöffnung zuverlässig
-- [ ] Status wird korrekt als `offen` oder `geschlossen` übermittelt
-- [ ] Webanwendung zeigt Türstatus an
-- [ ] Status-Änderungen werden in Echtzeit erkannt
-- [ ] Dashboard zeigt Türstatus persistent an
+- [x] Reed-Sensor erkennt Türöffnung zuverlässig
+- [x] Status wird korrekt als `offen` oder `geschlossen` übermittelt
+- [x] Webanwendung zeigt Türstatus an
+- [x] Status-Änderungen werden in Echtzeit erkannt
+- [x] Dashboard zeigt Türstatus persistent an
 
 ---
 

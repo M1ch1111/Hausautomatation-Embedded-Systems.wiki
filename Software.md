@@ -4,11 +4,11 @@
 
 ---
 
-## 🏠 Webanwendung
+## 🏠 Dashboard (Webanwendung)
 
 **Zentrale Anwendung für Schlüsselbox-Verwaltung**
 
-- **Lauf-Ort**: Raspberry Pi (in anderem Raum)
+- **Lauf-Ort**: Raspberry Pi 5 (Docker-Container, anderer Raum)
 - **Zugriff**: Browser (HTTP/HTTPS)
 
 - **Hauptaufgaben**:
@@ -28,8 +28,8 @@
   - Speichert Zugriffsprotokolle und Ereignisse
   - Optional: Steuert verbundene Smart-Home-Geräte
   
-- **Frontend**: HTML/CSS/JavaScript oder Framework (React, Vue, etc.)
-- **Backend**: Python Flask, Node.js, oder ähnlich
+- **Frontend**: HTML/CSS/JavaScript
+- **Backend**: Webanwendung im Docker-Container
 - **Konfiguration**: YAML/JSON oder Web-Konfigurationsseite
 
 ---
@@ -43,11 +43,11 @@
   - Ideal für verteilte Sensoren und Aktuatoren
   - Zuverlässige asynchrone Kommunikation
   
-- **Broker**: Läuft auf dem Raspberry Pi (z.B. `mosquitto` oder eingebaut in Webanwendung)
+- **Broker**: Läuft auf dem Raspberry Pi 5 als Docker-Container (`mosquitto`)
 
 - **Topics in unserem System**:
 
-#### 📤 Vom ESP32 gesendet (Dashboard/Webanwendung hört zu):
+#### 📤 Vom ESP32 gesendet (Dashboard hört zu):
 
 | Topic | Beschreibung | Beispiel-Wert |
 |---|---|---|
@@ -56,7 +56,7 @@
 | `schluesselbox/platz_1/erkannt` ... `platz_5/erkannt` | Schlüssel erkannt (RFID) | `Papa`, `Mama`, `Kind1`, etc. |
 | `schluesselbox/platz_1/entfernt` ... `platz_5/entfernt` | Schlüssel entfernt | (leere Payload) |
 
-#### 📥 Vom Dashboard/Webanwendung gesendet (ESP32 hört zu):
+#### 📥 Vom Dashboard gesendet (ESP32 hört zu):
 
 | Topic | Beschreibung | Beispiel-Wert | Zweck |
 |---|---|---|---|
@@ -72,13 +72,13 @@
     ↓ 
   Webanwendung (Subscriber)
   
-  Webanwendung (Publisher auf: anfrage, wetter, muell)
+  Dashboard (Publisher auf: anfrage, wetter, muell)
     ↓ WiFi/MQTT
   MQTT Broker auf Raspberry Pi
     ↓
   ESP32 (Subscriber, zeigt wetter/muell auf Display an)
   
-  Webanwendung
+  Dashboard
     ↓ HTTP/WebSocket
   Browser User Interface
   ```
@@ -109,31 +109,31 @@
 
 ---
 
-## 🐧 Raspberry Pi OS & Webanwendungs-Stack
+## 🐧 Raspberry Pi OS & Docker-Stack
 
-**Betriebssystem und Webanwendung**
+**Betriebssystem und Container-basierte Services**
 
 - **OS**: Raspberry Pi OS (Debian-basiert)
-- **MQTT-Broker**: `mosquitto` oder ähnlich (läuft als Service)
-- **Webanwendung**: Läuft als Service/Container
+- **Container-Runtime**: Docker / Docker Compose
+- **MQTT-Broker**: Mosquitto (Docker-Container)
+- **Dashboard**: Webanwendung (Docker-Container)
+- **Home Assistant**: Smart-Home-Integration (Docker-Container)
 
-- **Backend-Optionen**:
-  - Python (Flask, FastAPI)
-  - Node.js (Express, etc.)
-  - Andere Web-Frameworks
-  
-- **Frontend**:
-  - HTML/CSS/JavaScript
-  - Oder Framework (React, Vue, Angular, etc.)
+- **Warum Docker?**
+  - Isolierte Services – MQTT-Broker, Dashboard und Home Assistant laufen unabhängig
+  - Einfaches Deployment – `docker-compose up` startet alles
+  - Reproduzierbar – gleiche Umgebung auf jedem Raspberry Pi
+  - Wartbar – einzelne Container können unabhängig aktualisiert werden
 
-- **Datenbank** (optional):
-  - SQLite, PostgreSQL, oder ähnlich
-  - Für Speicherung von Zugriffsprotokollen und Benutzer-Profilen
+- **Home Assistant Rolle**:
+  - Dient **ausschließlich als Bridge** für Smart-Home-Geräte (z.B. Philips Hue, Heizung)
+  - Die Kernlogik (Schlüsselerkennung, Warnungen, Display) läuft im eigenen Dashboard
+  - Home Assistant ermöglicht die Anbindung bestehender Smart-Home-Geräte ohne eigene API-Integration
 
 - **Integration mit MQTT**:
-  - MQTT-Client-Library für die gewählte Sprache
-  - Abonniert Topics vom ESP
-  - Veröffentlicht Topics für Display-Befehle
+  - Dashboard abonniert Topics vom ESP (Sensordaten)
+  - Dashboard veröffentlicht Topics für Display-Befehle
+  - Home Assistant kann ebenfalls MQTT-Topics abonnieren für Smart-Home-Aktionen
 
 ---
 
@@ -223,10 +223,12 @@
 
 | Technologie | Warum? |
 |---|---|
-| **Webanwendung** | Flexible, benutzerdefinierte Lösung statt bestehende Plattform |
+| **Webanwendung (Dashboard)** | Flexible, benutzerdefinierte Lösung für Kernlogik |
+| **Home Assistant** | Bridge für bestehende Smart-Home-Geräte (z.B. Philips Hue) |
+| **Docker** | Isolierte, reproduzierbare Container für alle Services |
 | **MQTT** | Zuverlässig, energie-effizient für IoT, dezentrales Design |
 | **ESP32** | WiFi/Bluetooth, GPIO-Pins, Arduino-kompatibel, günstig |
-| **Raspberry Pi** | Leistung für Webanwendung, MQTT-Broker, viele GPIO-Pins |
+| **Raspberry Pi 5** | Leistung für Docker-Container, MQTT-Broker, viele GPIO-Pins |
 | **I2C für Display** | Nur 2 Drähte nötig, einfach zu implementieren |
 | **SPI für RFID** | Schneller als I2C, ideal für Sensor-Erfassung |
 

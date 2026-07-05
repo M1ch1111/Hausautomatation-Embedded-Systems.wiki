@@ -23,12 +23,12 @@ Die Webanwendung versorgt das LCD-Display mit Informationen zur nächsten Mülla
 
 ## ✅ Akzeptanzkriterien
 
-- [ ] Müllabfuhr-Kalender ist in Webanwendung konfigurierbar
-- [ ] Aktuelle Mülltonnen werden ermittelt
-- [ ] MQTT-Topic `schluesselbox/muell` wird mit Wert gefüllt
-- [ ] ESP32 empfängt Müllplan-Daten
-- [ ] LCD zeigt Müllplan korrekt an
-- [ ] Format: maximal 16 Zeichen pro Zeile
+- [x] Müllabfuhr-Kalender ist in Webanwendung konfigurierbar
+- [x] Aktuelle Mülltonnen werden ermittelt
+- [x] MQTT-Topic `schluesselbox/muell` wird mit Wert gefüllt
+- [x] ESP32 empfängt Müllplan-Daten
+- [x] LCD zeigt Müllplan korrekt an
+- [x] Format: maximal 16 Zeichen pro Zeile
 
 ---
 

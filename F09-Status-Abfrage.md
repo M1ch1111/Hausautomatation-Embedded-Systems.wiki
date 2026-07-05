@@ -22,12 +22,12 @@ Die Webanwendung kann den ESP32 per MQTT auffordern, seinen aktuellen Status zu 
 
 ## ✅ Akzeptanzkriterien
 
-- [ ] Dashboard hat Button zur Status-Abfrage
-- [ ] MQTT-Topic `schluesselbox/anfrage` wird mit `status_bitte` gefüllt
-- [ ] ESP32 empfängt Abfrage-Nachricht
-- [ ] ESP32 sendet alle aktuellen Status auf entsprechenden Topics
-- [ ] Webanwendung aktualisiert sich mit neuen Daten
-- [ ] Monitoring-Tool kann Status abfragen
+- [x] Dashboard hat Button zur Status-Abfrage
+- [x] MQTT-Topic `schluesselbox/anfrage` wird mit `status_bitte` gefüllt
+- [x] ESP32 empfängt Abfrage-Nachricht
+- [x] ESP32 sendet alle aktuellen Status auf entsprechenden Topics
+- [x] Webanwendung aktualisiert sich mit neuen Daten
+- [x] Monitoring-Tool kann Status abfragen
 
 ---
 

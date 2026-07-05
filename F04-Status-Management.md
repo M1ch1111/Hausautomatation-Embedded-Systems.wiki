@@ -22,11 +22,11 @@ Die Schlüsselbox hat mehrere Status-Modi, die verschiedene Betriebszustände re
 
 ## ✅ Akzeptanzkriterien
 
-- [ ] Status `normalbetrieb` ist Standard-Zustand
-- [ ] System wechselt zu `alarm`, wenn Warnung ausgelöst wird
-- [ ] Status `stummgeschaltet_button` wird erkannt, wenn Nutzer Alarm deaktiviert
-- [ ] Status-Übergänge sind regelbasiert und dokumentiert
-- [ ] Dashboard zeigt aktuellen Status an
+- [x] Status `normalbetrieb` ist Standard-Zustand
+- [x] System wechselt zu `alarm`, wenn Warnung ausgelöst wird
+- [x] Status `stummgeschaltet_button` wird erkannt, wenn Nutzer Alarm deaktiviert
+- [x] Status-Übergänge sind regelbasiert und dokumentiert
+- [x] Dashboard zeigt aktuellen Status an
 
 ---
 
