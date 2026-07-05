@@ -35,7 +35,7 @@
   - [F09: Status-Abfrage](F09-Status-Abfrage)
   - [F10: Remote-Überwachung](F10-Remote-Überwachung)
   - [F11: Protokollierung / Audit-Trail](F11-Protokollierung)
-- [Use Cases](UC-Template)
+- [Use Cases](Use-Cases)
 - [Anforderungen](REQ-Template)
 
 ## Dokumentation
@@ -43,7 +43,6 @@
 
 ## Vorlagen & Templates
 - [Feature-Template](Feature-Template)
-- [Use-Case-Template](UC-Template)
 - [Anforderungs-Template](REQ-Template)
 
 ---
