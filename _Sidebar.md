@@ -43,6 +43,7 @@
 
 ## Vorlagen & Templates
 - [Feature-Template](Feature-Template)
+- [Use-Case-Template](UC-Template)
 - [Anforderungs-Template](REQ-Template)
 
 ---
