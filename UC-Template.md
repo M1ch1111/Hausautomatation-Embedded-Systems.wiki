@@ -96,4 +96,45 @@ Kopiere die untenstehende Struktur für neue Use Cases:
 
 ## Existierende Use Cases
 
-(weitere Use Cases können hier hinzugefügt werden)
+---
+
+## UC02 – Status-Überwachung via Dashboard
+
+Dieser Use Case beschreibt, wie ein Nutzer das Dashboard nutzt, um den Systemzustand remote zu überwachen.
+
+### Kurzprofil
+
+| Feld | Inhalt |
+|---|---|
+| Ziel | Nutzer kann remote den Echtzeit-Status der Schlüsselbox und Anwesenheiten einsehen |
+| Quellen | F10 (Remote-Überwachung), F09 (Status-Abfrage) |
+| Akteure | Nutzer, System (Dashboard, MQTT Broker) |
+| Vorbedingung | System läuft, Nutzer hat Zugriff auf das Dashboard |
+| Nachbedingungen | Nutzer ist über den aktuellen Status voll informiert |
+| Wichtige UI-Bezüge | Web-Dashboard |
+
+### Standardablauf
+
+1. Nutzer öffnet das Web-Dashboard im Browser (PC oder Smartphone).
+2. Dashboard zeigt eine Übersicht der Schlüsselplätze an (Wer ist zuhause?).
+3. Dashboard zeigt den Live-Status des Reed-Sensors an (Tür offen/geschlossen).
+4. Dashboard zeigt den Online-Status der Schlüsselbox an.
+5. In einem speziellen Bereich (z.B. Entwickler-Ansicht) werden die Live-MQTT-Nachrichten als Log angezeigt.
+
+### Alternativer Ablauf
+
+- **Schlüsselbox offline**: Dashboard zeigt an, dass die Verbindung zur Schlüsselbox abgebrochen ist und die Daten nicht aktuell sind.
+
+### Akzeptanzkriterien
+
+- [ ] Anwesenheit (hängende Schlüssel) wird pro Person korrekt und live angezeigt
+- [ ] Türstatus (offen/geschlossen) aktualisiert sich in Echtzeit
+- [ ] Online-/Offline-Status der ESP32-Verbindung ist sichtbar
+- [ ] Dashboard verfügt über eine Ansicht für die zuletzt gesendeten MQTT-Nachrichten
+- [ ] UI ist responsiv und auch auf dem Smartphone gut lesbar
+
+### Nutzerperspektive
+
+**US02-01: Status von unterwegs prüfen**
+
+"Ich bin gerade unterwegs und öffne das Dashboard auf meinem Handy. Auf einen Blick sehe ich, dass die Schlüsselbox online ist, die Haustür sicher geschlossen ist und dass meine Familie bereits zuhause ist, da ihre Schlüssel in der Box hängen."
