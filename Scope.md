@@ -38,7 +38,7 @@ Dieses Dokument definiert klar die Grenzen des Semesterprojekts "Smarte Schlüss
 
 ### Hardware-Erweiterungen
 - Multi-Room Systemunterstützung
-- Integration in bestehende Smart-Home Plattformen (wie Home Assistant, SmartThings)
+- Tiefe Integration in bestehende Smart-Home Plattformen (SmartThings, Google Home) – Home Assistant wird ausschließlich als Bridge genutzt (siehe [ADR05](ADR05-Webanwendung-vs-Home-Assistant))
 - Kamera-basierte Schlüssel-Erkennung
 - Advanced Sensoren (z.B. Bewegungs-, Temperatur-Sensoren)
 - Sprachsteuerung

@@ -27,7 +27,7 @@ Dieser Use Case zeigt, wie ein Nutzer erkannt wird, wenn er seinen Schlüssel an
 ### Alternativer Ablauf
 
 - **Schlüssel nicht registriert**: System zeigt "Unbekannter Schlüssel"
-- **Sensor-Fehler**: Reed-Sensor erkennt Box nicht mehr – Warnung auf Display
+- **Sensor-Fehler**: Reed-Sensor erkennt Haustür nicht mehr – Warnung auf Display
 
 ### Akzeptanzkriterien
 
@@ -42,10 +42,6 @@ Dieser Use Case zeigt, wie ein Nutzer erkannt wird, wenn er seinen Schlüssel an
 **US01-01: Papa kommt nach Hause**
 
 "Ich (Papa) hänge meinen Schlüssel an die Schlüsselbox. Das System erkennt den Schlüssel sofort (RFID), aktiviert meine Smart-Home-Vorlieben (z.B. Heizung auf 22°C) und zeigt auf dem Display die relevanten Tagesinformationen: 'Sonnig 24°C, Restmüll'."
-
----
-
-
 
 ---
 

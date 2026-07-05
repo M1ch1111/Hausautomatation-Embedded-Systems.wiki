@@ -111,12 +111,12 @@
 - [ ] **F10:** Remote-Überwachung
   - Wiki: [F10-Remote-Überwachung](F10-Remote-Überwachung)
   - Anforderung: Web-Dashboard mit Echtzeit-Status
-  - Status: 🔄 In Arbeit
+  - Status: 🔮 Future Work
 
 - [ ] **F11:** Protokollierung / Audit-Trail
   - Wiki: [F11-Protokollierung](F11-Protokollierung)
   - Anforderung: Alle Zugriffe werden protokolliert
-  - Status: 🔄 In Arbeit
+  - Status: 🔮 Future Work
 
 - [x] **Tests & Validierung**
   - Unit & Integrationstests für kritische Logik

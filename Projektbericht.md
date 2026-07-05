@@ -181,6 +181,6 @@ Siehe detaillierte Dokumentation: [Architektur-Entscheidungen](Architektur-Entsc
 
 Die Smarte Schlüsselbox zeigt, wie ein alltäglicher Gegenstand (Schlüssel) zum Smart-Home-Touchpoint für Personalisierung, Information und Sicherheit wird. Das Projekt kombiniert IoT-Hardware (ESP32, Sensoren) mit Docker-basierter Infrastruktur (Dashboard, MQTT-Broker, Home Assistant) auf einem Raspberry Pi 5 – ein praxisnahes Beispiel für moderne eingebettete Systeme.
 
-**Status:** ⏳ **M4 (Fast fertig)** – Projekt beinahe abgeschlossen, F10 & F11 in Arbeit, Demo wird vorbereitet  
+**Status:** ⏳ **M4 (Fast fertig)** – Projekt beinahe abgeschlossen, F10 & F11 als Future Work geplant, Demo wird vorbereitet  
 **Abgabe:** Juli 2026  
 **Dokumentation:** [Wiki](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems/wiki) | [Code](https://github.com/M1ch1111/Hausautomatation-Embedded-Systems)

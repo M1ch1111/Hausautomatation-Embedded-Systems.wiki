@@ -18,7 +18,7 @@ Funktechnik zur kontaktlosen Identifikation von Objekten. In diesem Projekt: Erk
 Kurzstrecken-Funktechnik (ISO 14443-A Standard), ähnlich RFID, aber für nähere Distanzen optimiert.
 
 ### Reed-Sensor / Magnetschalter
-Mechanischer Schalter, der bei Annäherung eines Magneten kontaktlos auslöst. Hier: Erkennung, ob Box offen oder geschlossen ist.
+Mechanischer Schalter, der bei Annäherung eines Magneten kontaktlos auslöst. Hier: Erkennung, ob die Haustür offen oder geschlossen ist.
 
 ### GPIO (General Purpose Input/Output)
 Allzweck-Ein/Ausgabepins eines Mikrocontrollers zur Verbindung mit Sensoren und Ausgabegeräten.
