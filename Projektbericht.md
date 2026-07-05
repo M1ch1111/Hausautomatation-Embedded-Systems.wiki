@@ -164,6 +164,7 @@ Siehe detaillierte Dokumentation: [Architektur-Entscheidungen](Architektur-Entsc
 - **Wiki-first Dokumentation**: Das parallele Dokumentieren während der Entwicklung hat dafür gesorgt, dass die Dokumentation am Ende nicht als Last empfunden wurde
 
 ### Was könnte verbessert werden?
+- **Bus-Blockierung durch RFID-Reader**: Ein Problem, das in Zukunft behoben werden muss, ist, dass sich mehrere RFID-Reader auf dem I2C/SPI-Bus gegenseitig blockieren können, was die Code-Ausführung verlangsamt.
 - **Performance**: Die Performance (z.B. Ladezeiten oder Reaktionsgeschwindigkeit) könnte noch weiter optimiert werden.
 - **Konkretere Tech-Stack-Entscheidungen**: Einige technische Entscheidungen (z.B. Dashboard-Framework) wurden erst spät getroffen – frühere Festlegung hätte Nacharbeit gespart
 - **Feature-Tracking im Wiki**: Die Status-Updates im Wiki (Feature-Status, Akzeptanzkriterien) wurden nicht immer zeitnah aktualisiert, was zu Inkonsistenzen führte

@@ -45,7 +45,7 @@ Die Smarte Schlüsselbox ist **räumlich verteilt** und kommuniziert über **MQT
 ## Mikrocontroller / Single Board Computer
 
 ### Raspberry Pi 5
-![Raspberry Pi 5](Bilder/Raspberry3.jpg)  
+![Raspberry Pi 5](Bilder/Raspberry5.jpg)  
 *Quelle: [amazon.com](https://amazon.com)*
 - **Funktion**: Zentrale Computing-Einheit, läuft Dashboard, MQTT-Broker und Home Assistant (jeweils als Docker-Container)
 - **Spezifikation**: Broadcom BCM2712 Quad-Core ARM Cortex-A76 2.4GHz, 2GB LPDDR4X RAM, WiFi 802.11ac (Dual-Band), Bluetooth 5.0/BLE, 40-Pin GPIO

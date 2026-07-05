@@ -29,8 +29,8 @@ Diese Seite listet alle Features (Funktionen) der Smarten Schlüsselbox auf. Jed
 
 | # | Feature | Beschreibung | Status |
 |---|---|---|---|
-| F10 | Remote-Überwachung | Zugriff auf Schlüsselbox-Status von überall über Web-Dashboard | 🔄 In Arbeit |
-| F11 | Protokollierung / Audit-Trail | Alle Zugriffe und Status-Änderungen werden protokolliert | 🔄 In Arbeit |
+| F10 | Remote-Überwachung | Zugriff auf Schlüsselbox-Status von überall über Web-Dashboard | 🔮 Future Work |
+| F11 | Protokollierung / Audit-Trail | Alle Zugriffe und Status-Änderungen werden protokolliert | 🔮 Future Work |
 
 ---
 
